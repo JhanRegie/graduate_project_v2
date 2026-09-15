@@ -242,9 +242,9 @@
         Submit Answer
       </button>
 
-      <button class="restart" id="restartButton">
+      <!-- <button class="restart" id="restartButton">
         Restart Quiz
-      </button>
+      </button> -->
       
       <p class="score" id="score">
         Points: 0
@@ -398,6 +398,8 @@
     const percentage = document.getElementById("percentage");
 
     const scoreDisplay = document.getElementById("score");
+
+    const questionPoints = document.getElementById("questionPoints");
 
 
     /* =========================
@@ -577,6 +579,26 @@ submitButton.addEventListener("click", function() {
 
 });
 
+    function restartQuiz() {
+        // reset quiz variables
+        currentQuestion = 0;
+        score = 0;
+
+        scoreDisplay.textContent = `Points: ${score}`;
+        submitButton.style.display = "block";
+        submitButton.textContent = "Submit Answer";
+
+        //remove the restart button
+        const restartButton = document.getElementById("restartButton");
+
+        if(restartButton) {
+            restartButton.remove();
+        }
+
+        // load the first question again
+        loadQuestion();
+    }
+
 
 
 
@@ -615,6 +637,16 @@ submitButton.addEventListener("click", function() {
 
       scoreDisplay.textContent = `Final percentage score: ${percentageScore}%`;
 
+
+      submitButton.style.display = "none";
+
+      const restartButton = document.createElement("button");
+      restartButton.id = "restartButton";
+      restartButton.textContent = "Restart Quiz";
+
+      restartButton.addEventListener("click", restartQuiz);
+
+      options.appendChild(restartButton);
     }
 
 
