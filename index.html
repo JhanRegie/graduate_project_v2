@@ -239,6 +239,22 @@
       font-weight: bold;
     }
 
+    .answer-message {
+  display: none;
+  margin-top: 15px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #ff3131;
+  color: #ffefef;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.answer-message.show {
+  display: block;
+}
+
     /* Mobile */
     @media (max-width: 600px) {
       body {
@@ -295,6 +311,8 @@
         <!-- JavaScript will put the answers here -->
 
       </div>
+
+      <div id="answerMessage" class="answer-message"></div>
 
       <button class="submit" id="submitButton">
         Submit Answer
@@ -455,6 +473,7 @@
 
     const questionPoints = document.getElementById("questionPoints");
 
+    const answerMessage = document.getElementById("answerMessage");
 
     /* =========================
        LOAD QUESTION
@@ -489,6 +508,14 @@
 
           <span>${answer.text}</span>
         `;
+
+        const checkbox = label.querySelector("input");
+
+        checkbox.addEventListener("change", function() {
+            if (this.checked){
+                answerMessage.classList.remove("show");
+            }
+        });
 
         options.appendChild(label);
 
@@ -598,7 +625,8 @@ submitButton.addEventListener("click", function() {
 
   if (!selectedSomething) {
 
-    alert("Please select at least one answer.");
+    answerMessage.textContent = "Please select an answer before submitting.";
+    answerMessage.classList.add("show");
 
     /* Re-enable the checkboxes */
 
@@ -616,6 +644,8 @@ submitButton.addEventListener("click", function() {
 
     return;
   }
+
+  answerMessage.classList.remove("show");
 
 
   /* Add point if completely correct */
