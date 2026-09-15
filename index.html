@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Working Quiz</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #222;
+    }
+
+    .quiz {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    /* Progress */
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .progress {
+      width: 0%;
+      height: 100%;
+      background: #6366f1;
+      border-radius: 20px;
+      transition: width 0.3s ease;
+    }
+
+    /* Question */
+    .question {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .question h2 {
+      margin-top: 0;
+    }
+
+    .question-text {
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+
+    /* Answers */
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .answer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .answer:hover {
+      border-color: #6366f1;
+      background: #f8f8ff;
+    }
+
+    .answer input {
+      width: 18px;
+      height: 18px;
+      accent-color: #6366f1;
+    }
+
+    /* Button */
+    .submit {
+      margin-top: 25px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      background: #6366f1;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+/* Correct answer */
+.answer.correct {
+  border-color: #22c55e;
+  background-color: #dcfce7;
+}
+
+/* Incorrect answer */
+.answer.incorrect {
+  border-color: #ef4444;
+  background-color: #fee2e2;
+}
+
+/* Disable hovering after submitting */
+.answer.disabled {
+  cursor: default;
+}
+
+.answer.disabled:hover {
+  border-color: inherit;
+  background-color: inherit;
+}
+
+/* Correct checkbox */
+.answer.correct input {
+  accent-color: #22c55e;
+}
+
+/* Incorrect checkbox */
+.answer.incorrect input {
+  accent-color: #ef4444;
+}
+
+    .question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.question-header h2 {
+  margin: 0;
+}
+
+.points {
+  padding: 6px 12px;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+    .submit:hover {
+      background: #4f46e5;
+    }
+
+    /* Score */
+    .score {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      body {
+        padding: 25px 15px;
+      }
+
+      .question {
+        padding: 20px;
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="quiz">
+
+    <h1>Safe Working Quiz</h1>
+
+    <p class="intro">
+      Make sure you have read the Practical Health and Safety document
+      available on Blackboard before attempting this quiz.
+      All of the answers are in that document.
+    </p>
+
+    <!-- Progress -->
+    <div class="progress-info">
+      <span id="questionNumber">Question 1 of 3</span>
+      <span id="percentage">0%</span>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- Question -->
+    <section class="question">
+
+      <div class="question-header">
+       <h2 id="questionTitle">Question 1</h2>
+       <span class="points" id="questionPoints">5 Points</span>
+      </div>
+      <p class="question-text" id="questionText">
+        What should you do in the laboratory or workshop?
+        <strong>Select all that apply.</strong>
+      </p>
+
+      <div class="options" id="options">
+
+        <!-- JavaScript will put the answers here -->
+
+      </div>
+
+      <button class="submit" id="submitButton">
+        Submit Answer
+      </button>
+
+      <button class="restart" id="restartButton">
+        Restart Quiz
+      </button>
+      
+      <p class="score" id="score">
+        Points: 0
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <script>
+
+    /* =========================
+       QUIZ QUESTIONS
+       ========================= */
+
+    const questions = [
+
+      {
+        question: "Select the things from the list below that YOU SHOULD DO in the workshop or laboratory",
+        points : 5,
+        answers: [
+          {
+            text: "Wear necessary PPE (Personal Protective Equipment)",
+            correct: true
+          },
+
+          {
+            text: "Run in the workshop",
+            correct: false
+          },
+
+          {
+            text: "Be alert and observant",
+            correct: true
+          },
+
+          {
+            text: "Ask if there is something you don't understand",
+            correct: true
+          }
+        ]
+      },
+
+
+      {
+        question: "What is the key thing to remember when in the workshop or laboratory?",
+        points: 2,
+        answers: [
+          {
+            text: "Ignore the instructions provided to you",
+            correct: false
+          },
+
+          {
+            text: "Workspaces should not be kept clean and tidy",
+            correct: false
+          },
+
+          {
+            text: "if something breaks you should not inform the workshop supervisor immediately",
+            correct: false
+          },
+
+          {
+            text: "Always read and listen to the instructions provided to you when you are in the workshop or laboratory",
+            correct: true
+          }
+        ]
+      },
+
+
+      {
+        question: "Select the sentences below to create correct Health and Safety guidance based on the document provided",
+        points: 4,
+        answers: [
+          {
+            text: "If I am unsure about how to use a piece of equipment I should ask for help from the lab or workshop supervisor",
+            correct: true
+          },
+
+          {
+            text: "Before entering the lab or workshop I should make sure that loose clothing and accessories are secured or removed",
+            correct: true
+          },
+
+          {
+            text: "In the lab or workshop, I should always cover cuts and grazes with a waterproof plaster",
+            correct: true
+          },
+
+          {
+            text: "I should eat drink or apply cosmetics when in the lab or workshop",
+            correct: false
+          }
+        ]
+      },
+      {
+        question: "Select all that apply for health and safety",
+        points: 4,
+        answers: [
+          {
+            text: "When in the workshop or laboratory, workspaces should be kept clean",
+            correct: true
+          },
+
+          {
+            text: "Any spillages should be clean",
+            correct: true
+          },
+
+          {
+            text: "Equipment should not be damaged",
+            correct: true
+          },
+
+          {
+            text: "Equipment should be disposed off after use",
+            correct: true
+          }
+        ]
+      },
+
+    ];
+
+
+    /* =========================
+       QUIZ VARIABLES
+       ========================= */
+
+    let currentQuestion = 0;
+    let score = 0;
+
+
+    /* =========================
+       HTML ELEMENTS
+       ========================= */
+
+    const questionTitle = document.getElementById("questionTitle");
+
+    const questionText = document.getElementById("questionText");
+
+    const options = document.getElementById("options");
+
+    const submitButton = document.getElementById("submitButton");
+
+    const progress = document.getElementById("progress");
+
+    const questionNumber = document.getElementById("questionNumber");
+
+    const percentage = document.getElementById("percentage");
+
+    const scoreDisplay = document.getElementById("score");
+
+
+    /* =========================
+       LOAD QUESTION
+       ========================= */
+
+    function loadQuestion() {
+
+      const question = questions[currentQuestion];
+
+      questionTitle.textContent = `Question ${currentQuestion + 1}`;
+
+      questionText.textContent = question.question;
+
+      questionPoints.textContent = `${question.points} points`;
+      
+      options.innerHTML = "";
+
+      /* Create answers */
+
+      question.answers.forEach((answer, index) => {
+
+        const label = document.createElement("label");
+
+        label.classList.add("answer");
+
+        label.innerHTML = `
+          <input
+            type="checkbox"
+            name="answer"
+            value="${index}"
+          >
+
+          <span>${answer.text}</span>
+        `;
+
+        options.appendChild(label);
+
+      });
+
+
+      /* Update progress */
+
+      const progressValue = (currentQuestion / questions.length) * 100;
+
+      progress.style.width = `${progressValue}%`;
+
+      questionNumber.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+
+      percentage.textContent = `${Math.round(progressValue)}%`;
+
+    }
+
+
+    /* =========================
+       CHECK ANSWER
+       ========================= */
+
+
+submitButton.addEventListener("click", function() {
+
+  const question = questions[currentQuestion];
+
+  if(submitButton.textContent === "Next Question") {
+    currentQuestion++;
+
+    if(currentQuestion < questions.length) {
+      submitButton.textContent = "Submit Answer";
+      loadQuestion();
+    } else {
+      showResults();
+    }
+    return;
+  }
+
+  
+  let selectedSomething = false;
+  let questionCorrect = true;
+
+
+  /* Check every answer */
+
+  question.answers.forEach((answer, index) => {
+
+    const checkbox = document.querySelector(
+      `#options input[value="${index}"]`
+    );
+
+    const label = checkbox.parentElement;
+
+    const selected = checkbox.checked;
+
+
+    /* Make sure at least one answer was selected */
+
+    if (selected) {
+      selectedSomething = true;
+    }
+
+
+    /* Correct answer */
+
+    if (answer.correct) {
+
+      label.classList.add("correct");
+
+      /*
+        If the correct answer wasn't selected,
+        the user doesn't get the point.
+      */
+
+      if (!selected) {
+        questionCorrect = false;
+      }
+
+    }
+
+
+    /* Incorrect answer */
+
+    else {
+
+      if (selected) {
+
+        label.classList.add("incorrect");
+
+        questionCorrect = false;
+
+      }
+
+    }
+
+
+    /* Prevent changing answers after submission */
+
+    checkbox.disabled = true;
+
+  });
+
+
+  /* No answers selected */
+
+  if (!selectedSomething) {
+
+    alert("Please select at least one answer.");
+
+    /* Re-enable the checkboxes */
+
+    document
+      .querySelectorAll("#options input")
+      .forEach(input => input.disabled = false);
+
+    /* Remove highlighting */
+
+    document
+      .querySelectorAll(".answer")
+      .forEach(answer => {
+        answer.classList.remove("correct", "incorrect");
+      });
+
+    return;
+  }
+
+
+  /* Add point if completely correct */
+
+  if (questionCorrect) {
+    score += question.points;
+  }
+
+  scoreDisplay.textContent = `Points: ${score}`;
+
+  /* Change button */
+
+  submitButton.textContent = "Next Question";
+
+
+});
+
+
+
+
+    /* =========================
+       SHOW RESULTS
+       ========================= */
+
+    function showResults() {
+
+      const total = questions.length;
+
+      const totalPoints = questions.reduce(
+        (
+          total, question) => total + question.points, 0
+        );
+      const percentageScore = Math.round((score / totalPoints) * 100);
+
+      questionTitle.textContent = "Quiz Complete!";
+
+      questionText.textContent = `You scored ${score} out of ${totalPoints} points`;
+
+      questionPoints.textContent = "";
+
+      options.innerHTML = "";
+
+      submitButton.style.display = "none";
+
+
+      /* Complete progress bar */
+
+      progress.style.width = "100%";
+
+      questionNumber.textContent = "Complete";
+
+      percentage.textContent = "100%";
+
+      scoreDisplay.textContent = `Final percentage score: ${percentageScore}%`;
+
+    }
+
+
+    /* =========================
+       START QUIZ
+       ========================= */
+
+    loadQuestion();
+
+  </script>
+
+</body>
+</html>
