@@ -233,23 +233,64 @@
       background: #4f46e5;
     }
 
+
     /* Score */
     .score {
-      margin-top: 15px;
-      font-weight: bold;
+        margin: 18px 0 0;
+        padding: 9px 14px;
+
+        display: inline-flex;
+        align-items: center;
+
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+
+        color: #475569;
+        font-size: 14px;
+        font-weight: 600;
+
+        transition:
+            transform 0.2s ease,
+            background-color 0.2s ease;
     }
 
-    .answer-message {
-  display: none;
-  margin-top: 15px;
-  padding: 12px 15px;
-  border-radius: 8px;
-  background: #ff3131;
-  color: #ffefef;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: Arial, Helvetica, sans-serif;
+    /* Animation when points change */
+.score.score-update {
+  animation: scoreUpdate 0.35s ease;
 }
+
+@keyframes scoreUpdate {
+  0% {
+    opacity: 0.5;
+    transform: translateY(3px);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+    
+    
+
+    .answer-message {
+        display: none;
+        margin-top: 15px;
+        padding: 12px 15px;
+        border-radius: 8px;
+        background: #ff3131;
+        color: #ffefef;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: Arial, Helvetica, sans-serif;
+    }
 
 .answer-message.show {
   display: block;
@@ -655,6 +696,14 @@ submitButton.addEventListener("click", function() {
   }
 
   scoreDisplay.textContent = `Points: ${score}`;
+
+  // Animate the score change
+scoreDisplay.classList.remove("score-update");
+
+// Force animation restart
+void scoreDisplay.offsetWidth;
+
+scoreDisplay.classList.add("score-update");
 
   /* Change button */
 
