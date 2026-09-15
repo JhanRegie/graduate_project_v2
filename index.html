@@ -118,6 +118,64 @@
       cursor: pointer;
     }
 
+    /* =========================
+   RESTART QUIZ BUTTON
+   ========================= */
+
+#restartButton {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  margin: 10px 0 0;
+  padding: 14px 24px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #2563eb;
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+
+/* Hover */
+
+#restartButton:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+
+/* Click */
+
+#restartButton:active {
+  transform: translateY(0);
+
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+}
+
+
+/* Keyboard focus */
+
+#restartButton:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+  outline-offset: 3px;
+}
+
 /* Correct answer */
 .answer.correct {
   border-color: #22c55e;
@@ -241,10 +299,6 @@
       <button class="submit" id="submitButton">
         Submit Answer
       </button>
-
-      <!-- <button class="restart" id="restartButton">
-        Restart Quiz
-      </button> -->
       
       <p class="score" id="score">
         Points: 0
@@ -642,11 +696,11 @@ submitButton.addEventListener("click", function() {
 
       const restartButton = document.createElement("button");
       restartButton.id = "restartButton";
-      restartButton.textContent = "Restart Quiz";
+      restartButton.innerHTML = "↻&nbsp; Restart Quiz";
 
       restartButton.addEventListener("click", restartQuiz);
 
-      options.appendChild(restartButton);
+      scoreDisplay.insertAdjacentElement("afterend", restartButton);
     }
 
 
