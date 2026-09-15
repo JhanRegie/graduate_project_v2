@@ -93,6 +93,7 @@
       border-radius: 10px;
       cursor: pointer;
       transition: 0.2s;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     .answer:hover {
@@ -118,115 +119,111 @@
       cursor: pointer;
     }
 
-    /* =========================
-   RESTART QUIZ BUTTON
-   ========================= */
+    /* RESTART QUIZ BUTTON */
 
-#restartButton {
-  display: block;
-  width: 100%;
-  max-width: 200px;
-  margin: 10px 0 0;
-  padding: 14px 24px;
+    #restartButton {
+        display: block;
+        width: 100%;
+        max-width: 200px;
+        margin: 10px 0 0;
+        padding: 14px 24px;
 
-  border: none;
-  border-radius: 12px;
+        border: none;
+        border-radius: 12px;
 
-  background: #2563eb;
-  color: #ffffff;
+        background: #2563eb;
+        color: #ffffff;
 
-  font-size: 16px;
-  font-weight: 600;
-  font-family: inherit;
+        font-size: 16px;
+        font-weight: 600;
+        font-family: inherit;
 
-  cursor: pointer;
+        cursor: pointer;
 
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
-}
+        transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+    }
 
 
-/* Hover */
+    /* Hover */
 
-#restartButton:hover {
-  background: #1d4ed8;
-  transform: translateY(-2px);
+    #restartButton:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
 
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
-}
-
-
-/* Click */
-
-#restartButton:active {
-  transform: translateY(0);
-
-  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
-}
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    }
 
 
-/* Keyboard focus */
+    /* Click */
 
-#restartButton:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.3);
-  outline-offset: 3px;
-}
+    #restartButton:active {
+        transform: translateY(0);
+        box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+    }
 
-/* Correct answer */
-.answer.correct {
-  border-color: #22c55e;
-  background-color: #dcfce7;
-}
 
-/* Incorrect answer */
-.answer.incorrect {
-  border-color: #ef4444;
-  background-color: #fee2e2;
-}
+    /* Keyboard focus */
+    #restartButton:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.3);
+        outline-offset: 3px;
+    }
 
-/* Disable hovering after submitting */
-.answer.disabled {
-  cursor: default;
-}
+    /* Correct answer */
+    .answer.correct {
+        border-color: #22c55e;
+        background-color: #dcfce7;
+    }
 
-.answer.disabled:hover {
-  border-color: inherit;
-  background-color: inherit;
-}
+    /* Incorrect answer */
+    .answer.incorrect {
+        border-color: #ef4444;
+        background-color: #fee2e2;
+    }
 
-/* Correct checkbox */
-.answer.correct input {
-  accent-color: #22c55e;
-}
+    /* Disable hovering after submitting */
+    .answer.disabled {
+        cursor: default;
+    }
 
-/* Incorrect checkbox */
-.answer.incorrect input {
-  accent-color: #ef4444;
-}
+    .answer.disabled:hover {
+        border-color: inherit;
+        background-color: inherit;
+    }
+
+    /* Correct checkbox */
+    .answer.correct input {
+        accent-color: #22c55e;
+    }
+
+    /* Incorrect checkbox */
+    .answer.incorrect input {
+        accent-color: #ef4444;
+    }
 
     .question-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
 
-.question-header h2 {
-  margin: 0;
-}
+    .question-header h2 {
+        margin: 0;
+    }
 
-.points {
-  padding: 6px 12px;
-  background: #f1f5f9;
-  color: #475569;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
-}
+    .points {
+        padding: 6px 12px;
+        background: #f1f5f9;
+        color: #475569;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+    }
 
 
     .submit:hover {
@@ -244,7 +241,7 @@
 
     /* Score */
     .score {
-        margin: 0;
+        margin: 18px 0 0;
         padding: 9px 14px;
 
         display: inline-flex;
@@ -259,34 +256,42 @@
         font-weight: 600;
 
         transition:
-            transform 0.2s ease,
-            background-color 0.2s ease;
+        transform 0.2s ease,
+        background-color 0.2s ease;
     }
 
-    /* Animation when points change */
-.score.score-update {
-  animation: scoreUpdate 0.35s ease;
-}
+        /* Animation when points change */
+    .score.score-update {
+        animation: scoreUpdate 0.6s ease;
+    }
 
-@keyframes scoreUpdate {
-  0% {
-    opacity: 0.5;
-    transform: translateY(3px);
-  }
+    @keyframes scoreUpdate {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+        }
 
-  60% {
-    opacity: 1;
-    transform: translateY(-2px);
-  }
+        30% {
+            transform: scale(1.05);
+            box-shadow:
+            0 0 0 4px rgba(99, 102, 241, 0.15),
+            0 0 18px rgba(99, 102, 241, 0.35);
+        }
 
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+        60% {
+            transform: scale(1.02);
+            box-shadow:
+            0 0 0 8px rgba(99, 102, 241, 0.08),
+            0 0 25px rgba(99, 102, 241, 0.2);
+        }
 
-    
-    
+        100% {
+            transform: scale(1);
+            box-shadow:
+            0 0 0 14px rgba(99, 102, 241, 0),
+            0 0 0 rgba(99, 102, 241, 0);
+        }
+    }
 
     .answer-message {
         display: none;
@@ -300,9 +305,9 @@
         font-family: Arial, Helvetica, sans-serif;
     }
 
-.answer-message.show {
-  display: block;
-}
+    .answer-message.show {
+        display: block;
+    }
 
     /* Mobile */
     @media (max-width: 600px) {
@@ -331,6 +336,16 @@
         font-size: 13px;
         padding: 8px 12px;
       }
+
+        .final-score {
+        padding: 15px 16px;
+        margin-top: 18px;
+
+        font-size: 15px;
+        line-height: 1.4;
+
+        border-radius: 12px;
+        }
     }
   </style>
 </head>
@@ -396,14 +411,12 @@
 
   <script>
 
-    /* =========================
-       QUIZ QUESTIONS
-       ========================= */
+    /* QUIZ QUESTIONS */
 
     const questions = [
 
       {
-        question: "Select the things from the list below that YOU SHOULD DO in the workshop or laboratory",
+        question: "Select the things from the list below that <strong><u>you should do</u></strong> in the workshop or laboratory",
         points : 5,
         answers: [
           {
@@ -510,17 +523,13 @@
     ];
 
 
-    /* =========================
-       QUIZ VARIABLES
-       ========================= */
+    /* QUIZ VARIABLES */
 
     let currentQuestion = 0;
     let score = 0;
 
 
-    /* =========================
-       HTML ELEMENTS
-       ========================= */
+    /* HTML ELEMENTS */
 
     const questionTitle = document.getElementById("questionTitle");
 
@@ -542,9 +551,7 @@
 
     const answerMessage = document.getElementById("answerMessage");
 
-    /* =========================
-       LOAD QUESTION
-       ========================= */
+    /* LOAD QUESTION */
 
     function loadQuestion() {
 
@@ -552,7 +559,7 @@
 
       questionTitle.textContent = `Question ${currentQuestion + 1}`;
 
-      questionText.textContent = question.question;
+      questionText.innerHTML = question.question;
 
       questionPoints.textContent = `${question.points} points`;
       
@@ -602,9 +609,7 @@
     }
 
 
-    /* =========================
-       CHECK ANSWER
-       ========================= */
+    /* CHECK ANSWER */
 
 
 submitButton.addEventListener("click", function() {
@@ -664,7 +669,6 @@ submitButton.addEventListener("click", function() {
       }
 
     }
-
 
     /* Incorrect answer */
 
@@ -765,9 +769,7 @@ submitButton.addEventListener("click", function() {
 
 
 
-    /* =========================
-       SHOW RESULTS
-       ========================= */
+    /* SHOW RESULTS */
 
     function showResults() {
 
@@ -799,7 +801,7 @@ submitButton.addEventListener("click", function() {
       percentage.textContent = "100%";
 
       scoreDisplay.textContent = `Final percentage score: ${percentageScore}%`;
-
+      scoreDisplay.classList.add("final-score")
 
       submitButton.style.display = "none";
 
@@ -813,10 +815,7 @@ submitButton.addEventListener("click", function() {
     }
 
 
-    /* =========================
-       START QUIZ
-       ========================= */
-
+    /* START QUIZ */
     loadQuestion();
 
   </script>
