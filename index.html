@@ -308,6 +308,71 @@
     .answer-message.show {
         display: block;
     }
+/* INTRODUCTION SCREEN */
+
+.quiz-intro {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 40px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.quiz-intro h1 {
+  margin: 0 0 20px;
+  font-size: 32px;
+}
+
+.quiz-intro p {
+  color: #555;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.quiz-intro .quiz-info {
+  margin: 25px 0;
+  padding: 15px 20px;
+  background: #f8fafc;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.start-quiz {
+  margin-top: 20px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.start-quiz:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.25);
+}
+
+.start-quiz:active {
+  transform: translateY(0);
+}
+
+.start-quiz:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.3);
+  outline-offset: 3px;
+}
+
 
     /* Mobile */
     @media (max-width: 600px) {
@@ -362,18 +427,29 @@
       All of the answers are in that document.
     </p>
 
-    <!-- Progress -->
-    <div class="progress-info">
-      <span id="questionNumber">Question 1 of 3</span>
-      <span id="percentage">0%</span>
-    </div>
-
-    <div class="progress-bar">
-      <div class="progress" id="progress"></div>
-    </div>
-
+    
+    <!-- INTRODUCTION -->
+    <section class="quiz-intro" id="quizIntro">
+      <h2>Introduction to Health and Safety</h2>
+      <p>
+        Hello! Welcome to the Safe Working Quiz. This quiz is designed to test your knowledge of health and safety practices in the laboratory and workshop. Please read each question carefully and select all the answers that apply. Good luck!
+      </p>
+      <button class="start-quiz" id="startQuizButton">
+        Start Quiz
+      </button>
+    </section>
+    
     <!-- Question -->
-    <section class="question">
+    <section class="question" id="quiz" style="display: none;">
+      <!-- Progress -->
+      <div class="progress-info">
+        <span id="questionNumber">Question 1 of 3</span>
+        <span id="percentage">0%</span>
+      </div>
+  
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
 
       <div class="question-header">
        <h2 id="questionTitle">Question 1</h2>
@@ -525,8 +601,8 @@
 
     /* QUIZ VARIABLES */
 
-    let currentQuestion = 0;
-    let score = 0;
+    // let currentQuestion = 0;
+    // let score = 0;
 
 
     /* HTML ELEMENTS */
@@ -550,6 +626,10 @@
     const questionPoints = document.getElementById("questionPoints");
 
     const answerMessage = document.getElementById("answerMessage");
+
+    const quizIntro = document.getElementById("quizIntro");
+
+    const startQuizButton = document.getElementById("startQuizButton");
 
     /* LOAD QUESTION */
 
@@ -815,8 +895,18 @@ submitButton.addEventListener("click", function() {
     }
 
 
-    /* START QUIZ */
-    loadQuestion();
+    startQuizButton.addEventListener("click", function () {
+      quizIntro.style.display = "none";
+      quiz.style.display = "block";
+
+      currentQuestion = 0;
+      score = 0;
+
+      scoreDisplay.textContent = "Points: 0";
+
+      /* START QUIZ */
+      loadQuestion();
+    });
 
   </script>
 
