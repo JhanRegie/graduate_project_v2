@@ -308,6 +308,27 @@
     .answer-message.show {
         display: block;
     }
+
+    /* Correct message */
+.answer-message.correct-message {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+/* Incorrect message */
+.answer-message.incorrect-message {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* No answer message */
+.answer-message.warning-message {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+}
 /* INTRODUCTION SCREEN */
 
 .quiz-intro {
@@ -376,6 +397,7 @@
 .quiz-intro #introduction-info {
   text-align: left;
   margin-top: 20px;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 
@@ -610,8 +632,6 @@
 
     /* QUIZ VARIABLES */
 
-    // let currentQuestion = 0;
-    // let score = 0;
 
 
     /* HTML ELEMENTS */
@@ -708,6 +728,15 @@ submitButton.addEventListener("click", function() {
   const question = questions[currentQuestion];
 
   if(submitButton.textContent === "Next Question") {
+
+    answerMessage.classList.remove(
+      "show",
+      "correct-message",
+      "incorrect-message",
+      "warning-message"
+    );
+
+    answerMessage.textContent = "";
     currentQuestion++;
 
     if(currentQuestion < questions.length) {
@@ -788,7 +817,15 @@ submitButton.addEventListener("click", function() {
   if (!selectedSomething) {
 
     answerMessage.textContent = "Please select an answer before submitting.";
-    answerMessage.classList.add("show");
+    answerMessage.classList.add(
+      "show",
+      "warning-message"
+    );
+
+    answerMessage.classList.remove(
+      "correct-message",
+      "incorrect-message"
+    );
 
     /* Re-enable the checkboxes */
 
@@ -806,8 +843,15 @@ submitButton.addEventListener("click", function() {
 
     return;
   }
+  
 
-  answerMessage.classList.remove("show");
+  answerMessage.classList.remove(
+    "warning-message",
+    "correct-message",
+    "incorrect-message",
+  );
+
+  answerMessage.classList.add("show");
 
 
   /* Add point if completely correct */
@@ -816,6 +860,12 @@ submitButton.addEventListener("click", function() {
 
   if (questionCorrect) {
     score += question.points;
+    answerMessage.textContent = "Correct!, Well done";
+    answerMessage.classList.add("correct-message");
+
+  } else {
+    answerMessage.textContent = "Incorrect, please review the highlighted for the correct answers ";
+    answerMessage.classList.add("incorrect-message");
   }
 
   scoreDisplay.textContent = `Points: ${score}`;
@@ -847,7 +897,7 @@ submitButton.addEventListener("click", function() {
         
         // Remove 
         scoreDisplay.classList.remove("score-update");
-        
+
         // Show the introduction
         quizIntro.style.display = "block";
 
