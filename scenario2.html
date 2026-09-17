@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Lab Safety</title>
+
+    <style>
+        /* =========================
+           RESET
+        ========================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+                "Segoe UI", sans-serif;
+            background: #f6f8fb;
+            color: #172033;
+            min-height: 100vh;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        /* =========================
+           APP
+        ========================== */
+
+        .app {
+            max-width: 1100px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .brand h1 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .brand p {
+            color: #687386;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 10px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid #e4e8ef;
+            border-radius: 10px;
+            padding: 10px 16px;
+            min-width: 90px;
+            text-align: center;
+        }
+
+        .stat span {
+            display: block;
+            color: #7a8495;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 18px;
+            margin-top: 3px;
+        }
+
+        /* =========================
+           SCREENS
+        ========================== */
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* =========================
+           CARD
+        ========================== */
+
+        .card {
+            background: white;
+            border: 1px solid #e4e8ef;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(20, 30, 50, 0.04);
+        }
+
+        /* =========================
+           START SCREEN
+        ========================== */
+
+        .start-card {
+            max-width: 650px;
+            margin: 80px auto;
+            padding: 50px;
+            text-align: center;
+        }
+
+
+        .start-card h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .start-card p {
+            color: #687386;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .primary-btn {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 28px;
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        /* =========================
+           GAME TOP
+        ========================== */
+
+        .game-top {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .level-card {
+            padding: 20px;
+        }
+
+        .level-card small {
+            color: #7a8495;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .level-card h2 {
+            margin-top: 5px;
+            font-size: 24px;
+        }
+
+        .level-card p {
+            color: #687386;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        .progress {
+            margin-top: 15px;
+            height: 7px;
+            background: #edf0f4;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #2563eb;
+            transition: width 0.3s;
+        }
+
+        /* =========================
+           RISK
+        ========================== */
+
+        .risk-card {
+            padding: 20px;
+        }
+
+        .risk-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .risk-header span {
+            color: #687386;
+            font-size: 13px;
+        }
+
+        .risk-header strong {
+            font-size: 14px;
+        }
+
+        .risk-bar {
+            height: 8px;
+            background: #edf0f4;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .risk-fill {
+            height: 100%;
+            width: 0%;
+            background: #ef4444;
+            transition: width 0.3s;
+        }
+
+        /* =========================
+           LEVEL 1 LAB
+        ========================== */
+
+        .lab-card {
+            padding: 24px;
+        }
+
+        .instruction {
+            margin-bottom: 18px;
+        }
+
+        .instruction h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .instruction p {
+            color: #687386;
+            font-size: 14px;
+        }
+
+        .lab {
+            position: relative;
+            height: 420px;
+            background: #f8fafc;
+            border: 1px solid #e4e8ef;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Lab objects */
+
+        .table {
+            position: absolute;
+            left: 8%;
+            right: 8%;
+            bottom: 50px;
+            height: 15px;
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+
+        .table-leg {
+            position: absolute;
+            bottom: 0;
+            width: 12px;
+            height: 55px;
+            background: #cbd5e1;
+        }
+
+        .leg-left {
+            left: 12%;
+        }
+
+        .leg-right {
+            right: 12%;
+        }
+
+        /* Damaged equipment */
+        .damaged-equipment {
+            position: absolute;
+            left: 15%;
+            bottom: 70px;
+            width: 105px;
+            height: 65px;
+            background: #f8fafc;
+            border: 3px solid #ef4444;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            color: #64748b;
+            transform: rotate(-3deg);
+        }
+
+        .damaged-equipment::after {
+            content: "";
+            position: absolute;
+            width: 65px;
+            height: 3px;
+            background: #ef4444;
+            transform: rotate(25deg);
+        }
+
+
+        /* Food / drink */
+        .food-drink {
+            position: absolute;
+            left: 40%;
+            bottom: 70px;
+            width: 50px;
+            height: 65px;
+            background: #ffffff;
+            border: 2px solid #94a3b8;
+            border-radius: 8px 8px 12px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+
+        /* Dirty item */
+        .dirty-item {
+            position: absolute;
+            left: 58%;
+            bottom: 70px;
+            width: 90px;
+            height: 55px;
+            background: #cbd5e1;
+            border: 2px solid #64748b;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            color: #475569;
+        }
+
+        .dirty-item::before {
+            content: "●";
+            position: absolute;
+            top: 4px;
+            left: 10px;
+            color: #713f12;
+            font-size: 12px;
+        }
+
+        .dirty-item::after {
+            content: "●";
+            position: absolute;
+            bottom: 4px;
+            right: 10px;
+            color: #713f12;
+            font-size: 12px;
+        }
+
+
+        /* Bag */
+        .lab-bag {
+            position: absolute;
+            left: 76%;
+            bottom: 70px;
+            width: 95px;
+            height: 55px;
+            background: #64748b;
+            border-radius: 8px 8px 14px 14px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .lab-bag::before {
+            content: "";
+            position: absolute;
+            top: -14px;
+            left: 27px;
+            width: 38px;
+            height: 22px;
+            border: 4px solid #64748b;
+            border-bottom: none;
+            border-radius: 20px 20px 0 0;
+        }
+
+                /* =========================
+        NON-HAZARD ITEM
+        ========================= */
+
+        .notebook {
+            position: absolute;
+            left: 30%;
+            bottom: 70px;
+
+            width: 65px;
+            height: 80px;
+
+            background: #ffffff;
+            border: 2px solid #64748b;
+            border-radius: 4px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 12px;
+            color: #475569;
+
+            transform: rotate(-5deg);
+        }
+
+
+
+        /* =========================
+           HAZARD BUTTONS
+        ========================== */
+
+        .hazard {
+            position: absolute;
+            z-index: 5;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: #ef4444;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+            transition: 0.2s;
+        }
+
+        .hazard:hover {
+            transform: scale(1.12);
+        }
+
+        .hazard.found {
+            background: #16a34a;
+        }
+
+        .hazard-1 {
+            position: absolute; 
+            left: 22%; 
+            bottom: 115px;   
+        }
+
+        .hazard-2 {
+            position: absolute; 
+            left: 43%; 
+            bottom: 120px;
+        }
+
+        .hazard-3 {
+            position: absolute; 
+            left: 64%; 
+            bottom: 115px;
+        }
+
+        .hazard-4 {
+            position: absolute; 
+            left: 81%; 
+            bottom: 115px;
+        }
+
+
+        /* =========================
+           LEVEL 2
+        ========================== */
+
+        .scenario-card {
+            padding: 30px;
+        }
+
+        .scenario-number {
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .scenario-card h2 {
+            margin-top: 8px;
+            font-size: 24px;
+        }
+
+        .scenario-card p {
+            color: #687386;
+            line-height: 1.6;
+            margin: 12px 0 24px;
+        }
+
+        .answers {
+            display: grid;
+            gap: 10px;
+        }
+
+        .answer {
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            background: white;
+            border: 1px solid #dfe4eb;
+            border-radius: 9px;
+            transition: 0.2s;
+            color: #172033;
+        }
+
+        .answer:hover {
+            border-color: #2563eb;
+            background: #f8fbff;
+        }
+
+        .answer.correct {
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .answer.wrong {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        /* =========================
+           LEVEL 3
+        ========================== */
+
+        .emergency-card {
+            padding: 30px;
+        }
+
+        .emergency-card h2 {
+            margin-bottom: 8px;
+        }
+
+        .emergency-card > p {
+            color: #687386;
+            margin-bottom: 22px;
+        }
+
+        .actions {
+            display: grid;
+            gap: 10px;
+        }
+
+        .action {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #dfe4eb;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .action:hover {
+            border-color: #2563eb;
+        }
+
+        .action-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #edf2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .action.selected {
+            background: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        .submit-btn {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #172033;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* =========================
+           FINISH SCREEN
+        ========================== */
+
+        .finish-card {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 45px;
+            text-align: center;
+        }
+
+        .finish-card h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .final-score {
+            font-size: 48px;
+            font-weight: 700;
+            color: #2563eb;
+            margin: 20px 0;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .badge {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* =========================
+           POPUP
+        ========================== */
+
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.35);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .popup-overlay.show {
+            display: flex;
+        }
+
+        .popup {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .popup h3 {
+            margin-bottom: 8px;
+        }
+
+        .popup p {
+            color: #687386;
+            line-height: 1.5;
+        }
+
+        .popup button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 750px) {
+
+            .app {
+                padding: 15px;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .stats {
+                width: 100%;
+            }
+
+            .stat {
+                flex: 1;
+            }
+
+            .game-top {
+                grid-template-columns: 1fr;
+            }
+
+            .start-card {
+                margin: 30px auto;
+                padding: 30px 20px;
+            }
+
+            .start-card h2 {
+                font-size: 26px;
+            }
+
+            .lab {
+                height: 330px;
+            }
+
+            .laser-beam {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            <h1>Laboratory or Workshop Health and Safety</h1>
+            <p>Learn to identify, understand and manage risks.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span>Score</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Time</span>
+                <strong id="timer">60</strong>
+            </div>
+
+            <div class="stat">
+                <span>Lives</span>
+                <strong id="lives">3</strong>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+
+        <div class="card start-card">
+
+            <h2>Health and Safety Scenario Challenge</h2>
+
+            <p>
+                Test your knowledge in health and safety practices.
+                Identify hazards, make safe decisions and respond
+                correctly to an emergency.
+            </p>
+
+            <button class="primary-btn" onclick="startGame()">
+                Start Challenge
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen">
+
+        <!-- LEVEL INFORMATION -->
+        <div class="game-top">
+
+            <div class="card level-card">
+
+                <small id="levelLabel">Level 1</small>
+
+                <h2 id="levelTitle">Spot the Hazards</h2>
+
+                <p id="levelDescription">
+                    Find all the unsafe conditions in the laboratory.
+                </p>
+
+                <div class="progress">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+
+            </div>
+
+            <div class="card risk-card">
+
+                <div class="risk-header">
+                    <span>Risk Level</span>
+                    <strong id="riskText">Low</strong>
+                </div>
+
+                <div class="risk-bar">
+                    <div id="riskFill" class="risk-fill"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LEVEL 1 -->
+        <div id="level1" class="card lab-card">
+
+            <div class="instruction">
+                <h3>Inspect the laboratory</h3>
+                <p>
+                    Click each hazard you can identify.
+                </p>
+            </div>
+
+            <div class="lab">
+
+                <!-- Lab objects -->
+
+                <div class="table"></div>
+
+                <div class="table-leg leg-left"></div>
+                <div class="table-leg leg-right"></div>
+
+                <!-- Damaged equipment -->
+                <div class="damaged-equipment">
+                    Damaged<br>Equipment
+                </div>
+
+                <!-- Food / drink -->
+                <div class="food-drink">
+                    ☕
+                </div>
+
+                <!-- Dirty item -->
+                <div class="dirty-item">
+                    Dirty<br>Item
+                </div>
+
+                <!-- Bag -->
+                <div class="lab-bag">
+                </div>
+
+                <!-- Non-hazard item -->
+                <div class="notebook">
+                    Notebook
+                </div>
+
+
+                <!-- Hazard buttons -->
+
+                <button
+                    class="hazard hazard-1"
+                    onclick="findHazard(this, 'Damaged equipment should not be used and should be reported or removed from service.')">
+                    !
+                </button>
+
+                <button
+                    class="hazard hazard-2"
+                    onclick="findHazard(this, 'Food and drinks should not be kept in the laboratory because they can become contaminated.')">
+                    !
+                </button>
+
+                <button
+                    class="hazard hazard-3"
+                    onclick="findHazard(this, 'Dirty or contaminated items should be cleaned or disposed of appropriately to maintain a safe laboratory.')">
+                    !
+                </button>
+
+                <button
+                    class="hazard hazard-4"
+                    onclick="findHazard(this, 'Bags should be stored safely and kept out of walkways to prevent trips and obstruction.')">
+                    !
+                </button>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- LEVEL 2 -->
+        <div id="level2" class="card scenario-card" style="display:none;">
+
+            <div class="scenario-number" id="scenarioNumber">
+                Scenario 1
+            </div>
+
+            <h2 id="scenarioTitle">
+                Electrical Safety
+            </h2>
+
+            <p id="scenarioText">
+                You notice that an electrical cable has damaged insulation.
+                What should you do?
+            </p>
+
+            <div id="answers" class="answers"></div>
+
+        </div>
+
+
+        <!-- LEVEL 3 -->
+        <div id="level3" class="card emergency-card" style="display:none;">
+
+            <h2>Emergency Response</h2>
+
+            <p>
+                An electrical fault has occurred.
+                Put the safety actions in the correct order.
+            </p>
+
+            <div id="actions" class="actions"></div>
+
+            <button class="submit-btn" onclick="checkEmergency()">
+                Check Order
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINISH SCREEN -->
+    <section id="finishScreen" class="screen">
+
+        <div class="card finish-card">
+
+            <h2>Challenge Complete</h2>
+
+            <p>
+                You have completed the Physics Lab Safety Challenge.
+            </p>
+
+            <div id="finalScore" class="final-score">
+                0
+            </div>
+
+            <div id="badges" class="badges"></div>
+
+            <button class="primary-btn" onclick="location.reload()">
+                Play Again
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- FEEDBACK POPUP -->
+<div id="popupOverlay" class="popup-overlay">
+
+    <div class="popup">
+
+        <h3 id="popupTitle">
+            Feedback
+        </h3>
+
+        <p id="popupMessage">
+            Feedback message
+        </p>
+
+        <button onclick="closePopup()">
+            Continue
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =====================================
+       GAME STATE
+    ====================================== */
+
+    let score = 0;
+    let lives = 3;
+    let time = 60;
+    let risk = 0;
+
+    let currentLevel = 1;
+    let foundHazards = 0;
+    let currentScenario = 0;
+
+    let timerInterval;
+
+
+    /* =====================================
+       SCENARIOS
+    ====================================== */
+
+    const scenarios = [
+
+        {
+            title: "Damaged Electrical Cable",
+
+            text:
+                "You notice that an electrical cable has damaged insulation. What should you do?",
+
+            answers: [
+
+                {
+                    text: "Continue using it carefully.",
+                    correct: false,
+                    feedback:
+                        "Damaged insulation can expose live conductors and create an electric shock or fire risk."
+                },
+
+                {
+                    text: "Stop using it and report the damage.",
+                    correct: true,
+                    feedback:
+                        "Correct. Damaged electrical equipment should be removed from use and reported."
+                },
+
+                {
+                    text: "Cover it with paper.",
+                    correct: false,
+                    feedback:
+                        "Paper is not a safe repair for damaged electrical insulation."
+                }
+
+            ]
+
+        },
+
+        {
+            title: "Laser Experiment",
+
+            text:
+                "A laser is being used on an optics bench. A student suggests looking directly into the beam. What should you do?",
+
+            answers: [
+
+                {
+                    text: "Look quickly before moving away.",
+                    correct: false,
+                    feedback:
+                        "Even brief direct exposure can damage the eyes."
+                },
+
+                {
+                    text: "Never look directly into the beam and follow the laboratory laser controls.",
+                    correct: true,
+                    feedback:
+                        "Correct. Lasers must be handled according to the appropriate safety controls."
+                },
+
+                {
+                    text: "Wear normal sunglasses.",
+                    correct: false,
+                    feedback:
+                        "Normal sunglasses do not provide appropriate protection from laser radiation."
+                }
+
+            ]
+
+        },
+
+        {
+            title: "Hot Equipment",
+
+            text:
+                "A piece of laboratory equipment has just been switched off but may still be hot. What should you do?",
+
+            answers: [
+
+                {
+                    text: "Touch it immediately.",
+                    correct: false,
+                    feedback:
+                        "Equipment may remain hot after being switched off."
+                },
+
+                {
+                    text: "Allow it to cool and use appropriate protection.",
+                    correct: true,
+                    feedback:
+                        "Correct. Allow hot equipment to cool and use appropriate protective measures."
+                },
+
+                {
+                    text: "Pour cold water onto it.",
+                    correct: false,
+                    feedback:
+                        "Sudden cooling can damage equipment and may create additional hazards."
+                }
+
+            ]
+
+        },
+
+        {
+            title: "Broken Glass",
+
+            text:
+                "You find broken glass on the laboratory floor. What is the safest response?",
+
+            answers: [
+
+                {
+                    text: "Pick it up with your bare hands.",
+                    correct: false,
+                    feedback:
+                        "Broken glass can cause cuts."
+                },
+
+                {
+                    text: "Warn others and use the appropriate cleanup procedure.",
+                    correct: true,
+                    feedback:
+                        "Correct. Keep people away and follow the laboratory's broken-glass procedure."
+                },
+
+                {
+                    text: "Kick it underneath the bench.",
+                    correct: false,
+                    feedback:
+                        "This leaves the hazard in place and could cause injury."
+                }
+
+            ]
+
+        }
+
+    ];
+
+
+    /* =====================================
+       EMERGENCY ACTIONS
+    ====================================== */
+
+    const emergencyActions = [
+
+        "Stop using the equipment",
+
+        "Switch off the power if it is safe to do so",
+
+        "Keep others away from the hazard",
+
+        "Report the incident to the responsible person"
+
+    ];
+
+    let selectedActions = [];
+
+
+    /* =====================================
+       START GAME
+    ====================================== */
+
+    function startGame() {
+
+        score = 0;
+        lives = 3;
+        time = 60;
+        risk = 0;
+
+        currentLevel = 1;
+        foundHazards = 0;
+        currentScenario = 0;
+
+        updateStats();
+
+        showScreen("gameScreen");
+
+        setupLevel1();
+
+        startTimer();
+    }
+
+
+    /* =====================================
+       TIMER
+    ====================================== */
+
+    function startTimer() {
+
+        clearInterval(timerInterval);
+
+        timerInterval = setInterval(() => {
+
+            time--;
+
+            document.getElementById("timer").textContent = time;
+
+            if (time <= 0) {
+
+                clearInterval(timerInterval);
+
+                showPopup(
+                    "Time's Up",
+                    "The timer has reached zero. Your safety challenge is over.",
+                    finishGame
+                );
+
+            }
+
+        }, 1000);
+
+    }
+
+
+    /* =====================================
+       LEVEL 1
+    ====================================== */
+
+    function setupLevel1() {
+
+        currentLevel = 1;
+
+        document.getElementById("levelLabel").textContent = "Level 1";
+
+        document.getElementById("levelTitle").textContent =
+            "Spot the Hazards";
+
+        document.getElementById("levelDescription").textContent =
+            "Find all the unsafe conditions in the laboratory.";
+
+        document.getElementById("level1").style.display = "block";
+        document.getElementById("level2").style.display = "none";
+        document.getElementById("level3").style.display = "none";
+
+        document.getElementById("progressBar").style.width = "0%";
+
+    }
+
+
+    /* =====================================
+       FIND HAZARD
+    ====================================== */
+
+    function findHazard(button, message) {
+
+        if (button.classList.contains("found")) {
+            return;
+        }
+
+        button.classList.add("found");
+
+        foundHazards++;
+
+        score += 100;
+
+        risk = Math.max(0, risk - 10);
+
+        updateStats();
+
+        updateProgress(
+            foundHazards,
+            4
+        );
+
+        showPopup(
+            "Hazard Identified",
+            message,
+            () => {
+
+                if (foundHazards === 4) {
+
+                    score += 200;
+
+                    updateStats();
+
+                    showPopup(
+                        "Level Complete",
+                        "Excellent. You identified all four hazards.",
+                        setupLevel2
+                    );
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =====================================
+       LEVEL 2
+    ====================================== */
+
+    function setupLevel2() {
+
+        currentLevel = 2;
+
+        currentScenario = 0;
+
+        document.getElementById("levelLabel").textContent =
+            "Level 2";
+
+        document.getElementById("levelTitle").textContent =
+            "Safety Decisions";
+
+        document.getElementById("levelDescription").textContent =
+            "Choose the safest response to each situation.";
+
+        document.getElementById("level1").style.display = "none";
+        document.getElementById("level2").style.display = "block";
+        document.getElementById("level3").style.display = "none";
+
+        loadScenario();
+
+    }
+
+
+    function loadScenario() {
+
+        const scenario = scenarios[currentScenario];
+
+        document.getElementById("scenarioNumber").textContent =
+            `Scenario ${currentScenario + 1} of ${scenarios.length}`;
+
+        document.getElementById("scenarioTitle").textContent =
+            scenario.title;
+
+        document.getElementById("scenarioText").textContent =
+            scenario.text;
+
+        const answersContainer =
+            document.getElementById("answers");
+
+        answersContainer.innerHTML = "";
+
+        scenario.answers.forEach((answer, index) => {
+
+            const button = document.createElement("button");
+
+            button.className = "answer";
+
+            button.textContent = answer.text;
+
+            button.onclick = () =>
+                chooseAnswer(button, answer);
+
+            answersContainer.appendChild(button);
+
+        });
+
+        updateProgress(
+            currentScenario,
+            scenarios.length
+        );
+
+    }
+
+
+    function chooseAnswer(button, answer) {
+
+        const allButtons =
+            document.querySelectorAll(".answer");
+
+        allButtons.forEach(btn => {
+            btn.disabled = true;
+        });
+
+        if (answer.correct) {
+
+            button.classList.add("correct");
+
+            score += 150;
+
+            risk = Math.max(0, risk - 10);
+
+            updateStats();
+
+            showPopup(
+                "Correct Decision",
+                answer.feedback,
+                () => {
+
+                    currentScenario++;
+
+                    if (currentScenario >= scenarios.length) {
+
+                        score += 250;
+
+                        updateStats();
+
+                        showPopup(
+                            "Level Complete",
+                            "You made safe decisions throughout the scenarios.",
+                            setupLevel3
+                        );
+
+                    } else {
+
+                        loadScenario();
+
+                    }
+
+                }
+            );
+
+        } else {
+
+            button.classList.add("wrong");
+
+            lives--;
+
+            risk = Math.min(100, risk + 20);
+
+            updateStats();
+
+            showPopup(
+                "Unsafe Decision",
+                answer.feedback,
+                () => {
+
+                    if (lives <= 0) {
+
+                        finishGame();
+
+                    } else {
+
+                        currentScenario++;
+
+                        if (currentScenario >= scenarios.length) {
+
+                            setupLevel3();
+
+                        } else {
+
+                            loadScenario();
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+
+
+    /* =====================================
+       LEVEL 3
+    ====================================== */
+
+    function setupLevel3() {
+
+        currentLevel = 3;
+
+        selectedActions = [];
+
+        document.getElementById("levelLabel").textContent =
+            "Level 3";
+
+        document.getElementById("levelTitle").textContent =
+            "Emergency Response";
+
+        document.getElementById("levelDescription").textContent =
+            "Put the emergency actions in the safest order.";
+
+        document.getElementById("level1").style.display = "none";
+        document.getElementById("level2").style.display = "none";
+        document.getElementById("level3").style.display = "block";
+
+        document.getElementById("progressBar").style.width = "0%";
+
+        const container =
+            document.getElementById("actions");
+
+        container.innerHTML = "";
+
+        emergencyActions.forEach((action, index) => {
+
+            const button = document.createElement("button");
+
+            button.className = "action";
+
+            button.innerHTML = `
+                <span class="action-number">${index + 1}</span>
+                <span>${action}</span>
+            `;
+
+            button.onclick = () =>
+                selectAction(button, index);
+
+            container.appendChild(button);
+
+        });
+
+    }
+
+
+    function selectAction(button, index) {
+
+        if (selectedActions.includes(index)) {
+            return;
+        }
+
+        selectedActions.push(index);
+
+        button.classList.add("selected");
+
+        button.querySelector(".action-number").textContent =
+            selectedActions.length;
+
+        updateProgress(
+            selectedActions.length,
+            emergencyActions.length
+        );
+
+    }
+
+
+    function checkEmergency() {
+
+        if (selectedActions.length !== emergencyActions.length) {
+
+            showPopup(
+                "Incomplete",
+                "Select all four actions before checking your order."
+            );
+
+            return;
+        }
+
+        /*
+            Correct sequence:
+            0 → 1 → 2 → 3
+        */
+
+        const correct =
+            selectedActions.every(
+                (value, index) => value === index
+            );
+
+        if (correct) {
+
+            score += 500;
+
+            risk = 0;
+
+            updateStats();
+
+            showPopup(
+                "Correct Emergency Response",
+                "You followed the appropriate sequence for dealing with the electrical fault.",
+                finishGame
+            );
+
+        } else {
+
+            lives--;
+
+            risk = Math.min(100, risk + 25);
+
+            updateStats();
+
+            showPopup(
+                "Incorrect Order",
+                "The emergency actions were not placed in the correct sequence.",
+                () => {
+
+                    if (lives <= 0) {
+
+                        finishGame();
+
+                    } else {
+
+                        setupLevel3();
+
+                    }
+
+                }
+            );
+
+        }
+
+    }
+
+
+    /* =====================================
+       UPDATE STATS
+    ====================================== */
+
+    function updateStats() {
+
+        document.getElementById("score").textContent =
+            score;
+
+        document.getElementById("lives").textContent =
+            lives;
+
+        document.getElementById("timer").textContent =
+            time;
+
+        document.getElementById("riskFill").style.width =
+            risk + "%";
+
+        let riskText = "Low";
+
+        if (risk >= 70) {
+            riskText = "High";
+        } else if (risk >= 35) {
+            riskText = "Medium";
+        }
+
+        document.getElementById("riskText").textContent =
+            riskText;
+
+    }
+
+
+    /* =====================================
+       PROGRESS
+    ====================================== */
+
+    function updateProgress(current, total) {
+
+        const percentage =
+            Math.min(100, (current / total) * 100);
+
+        document.getElementById("progressBar").style.width =
+            percentage + "%";
+
+    }
+
+
+    /* =====================================
+       POPUP
+    ====================================== */
+
+    let popupCallback = null;
+
+    function showPopup(title, message, callback = null) {
+
+        document.getElementById("popupTitle").textContent =
+            title;
+
+        document.getElementById("popupMessage").textContent =
+            message;
+
+        popupCallback = callback;
+
+        document.getElementById("popupOverlay")
+            .classList.add("show");
+
+    }
+
+
+    function closePopup() {
+
+        document.getElementById("popupOverlay")
+            .classList.remove("show");
+
+        if (popupCallback) {
+
+            const callback = popupCallback;
+
+            popupCallback = null;
+
+            callback();
+
+        }
+
+    }
+
+
+    /* =====================================
+       FINISH GAME
+    ====================================== */
+
+    function finishGame() {
+
+        clearInterval(timerInterval);
+
+        showScreen("finishScreen");
+
+        document.getElementById("finalScore").textContent =
+            score;
+
+        const badges =
+            document.getElementById("badges");
+
+        badges.innerHTML = "";
+
+        if (score >= 500) {
+
+            addBadge(
+                "Hazard Hunter"
+            );
+
+        }
+
+        if (score >= 1000) {
+
+            addBadge(
+                "Risk Controller"
+            );
+
+        }
+
+        if (score >= 1400) {
+
+            addBadge(
+                "Emergency Expert"
+            );
+
+        }
+
+        if (lives === 3) {
+
+            addBadge(
+                "Perfect Safety Record"
+            );
+
+        }
+
+    }
+
+
+    function addBadge(text) {
+
+        const badge =
+            document.createElement("div");
+
+        badge.className = "badge";
+
+        badge.textContent = text;
+
+        document.getElementById("badges")
+            .appendChild(badge);
+
+    }
+
+
+    /* =====================================
+       SCREEN SWITCHING
+    ====================================== */
+
+    function showScreen(id) {
+
+        document
+            .querySelectorAll(".screen")
+            .forEach(screen => {
+                screen.classList.remove("active");
+            });
+
+        document
+            .getElementById(id)
+            .classList.add("active");
+
+    }
+
+
+    /* =====================================
+       INITIAL STATE
+    ====================================== */
+
+    updateStats();
+
+</script>
+
+</body>
+</html>
