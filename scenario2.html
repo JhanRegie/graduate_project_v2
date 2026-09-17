@@ -343,41 +343,124 @@
         }
 
 
-        /* Dirty item */
-        .dirty-item {
-            position: absolute;
-            left: 58%;
-            bottom: 70px;
-            width: 90px;
-            height: 55px;
-            background: #cbd5e1;
-            border: 2px solid #64748b;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-size: 11px;
-            color: #475569;
-        }
+/* =========================
+   DIRTY BEAKER
+   ========================= */
 
-        .dirty-item::before {
-            content: "●";
-            position: absolute;
-            top: 4px;
-            left: 10px;
-            color: #713f12;
-            font-size: 12px;
-        }
+.dirty-beaker {
+    position: absolute;
+    left: 58%;
+    bottom: 70px;
 
-        .dirty-item::after {
-            content: "●";
-            position: absolute;
-            bottom: 4px;
-            right: 10px;
-            color: #713f12;
-            font-size: 12px;
-        }
+    width: 70px;
+    height: 80px;
+
+    /* Beaker body */
+    background: rgba(226, 232, 240, 0.75);
+
+    border: 3px solid #64748b;
+    border-top: none;
+
+    border-radius: 4px 4px 14px 14px;
+
+    overflow: hidden;
+
+    transform: rotate(2deg);
+
+    box-shadow: 3px 4px 0 rgba(71, 85, 105, 0.18);
+}
+
+
+/* Beaker opening / rim */
+
+.dirty-beaker::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -4px;
+
+    width: 72px;
+    height: 8px;
+
+    background: #f8fafc;
+
+    border: 3px solid #64748b;
+    border-radius: 5px;
+}
+
+
+/* Beaker neck */
+
+.beaker-neck {
+    position: absolute;
+
+    top: 5px;
+    left: 15px;
+
+    width: 36px;
+    height: 18px;
+
+    border-left: 3px solid #64748b;
+    border-right: 3px solid #64748b;
+}
+
+
+/* Dirty liquid */
+
+.beaker-liquid {
+    position: absolute;
+
+    left: 3px;
+    bottom: 3px;
+
+    width: 58px;
+    height: 34px;
+
+    background: #b7791f;
+
+    border-radius: 3px 3px 11px 11px;
+
+    opacity: 0.8;
+}
+
+
+/* Brown residue */
+
+.beaker-residue {
+    position: absolute;
+
+    background: #78350f;
+
+    border-radius: 50%;
+}
+
+.residue-1 {
+    width: 18px;
+    height: 8px;
+
+    left: 7px;
+    bottom: 38px;
+
+    transform: rotate(-15deg);
+}
+
+
+/* Dirty stains on glass */
+
+.beaker-stain {
+    position: absolute;
+
+    width: 7px;
+    height: 13px;
+
+    background: #92400e;
+
+    border-radius: 50%;
+
+    opacity: 0.7;
+}
 
 
         /* Bag */
@@ -865,8 +948,12 @@
                 </div>
 
                 <!-- Dirty item -->
-                <div class="dirty-item">
-                    Dirty<br>Item
+                <div class="dirty-beaker">
+                    <div class="beaker-neck"></div>
+                    <div class="beaker-liquid"></div>
+                    <div class="beaker-residue residue-1"></div>
+                    <div class="beaker-residue residue-2"></div>
+                    <div class="beaker-stain stain-1"></div>
                 </div>
 
                 <!-- Bag -->
