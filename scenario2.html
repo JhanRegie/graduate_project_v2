@@ -343,124 +343,124 @@
         }
 
 
-/* =========================
-   DIRTY BEAKER
-   ========================= */
+        /* =========================
+        DIRTY BEAKER
+        ========================= */
 
-.dirty-beaker {
-    position: absolute;
-    left: 58%;
-    bottom: 70px;
+        .dirty-beaker {
+            position: absolute;
+            left: 58%;
+            bottom: 70px;
 
-    width: 70px;
-    height: 80px;
+            width: 70px;
+            height: 80px;
 
-    /* Beaker body */
-    background: rgba(226, 232, 240, 0.75);
+            /* Beaker body */
+            background: rgba(226, 232, 240, 0.75);
 
-    border: 3px solid #64748b;
-    border-top: none;
+            border: 3px solid #64748b;
+            border-top: none;
 
-    border-radius: 4px 4px 14px 14px;
+            border-radius: 4px 4px 14px 14px;
 
-    overflow: hidden;
+            overflow: hidden;
 
-    transform: rotate(2deg);
+            transform: rotate(2deg);
 
-    box-shadow: 3px 4px 0 rgba(71, 85, 105, 0.18);
-}
-
-
-/* Beaker opening / rim */
-
-.dirty-beaker::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -4px;
-
-    width: 72px;
-    height: 8px;
-
-    background: #f8fafc;
-
-    border: 3px solid #64748b;
-    border-radius: 5px;
-}
+            box-shadow: 3px 4px 0 rgba(71, 85, 105, 0.18);
+        }
 
 
-/* Beaker neck */
+        /* Beaker opening / rim */
 
-.beaker-neck {
-    position: absolute;
+        .dirty-beaker::before {
+            content: "";
 
-    top: 5px;
-    left: 15px;
+            position: absolute;
 
-    width: 36px;
-    height: 18px;
+            top: 0;
+            left: -4px;
 
-    border-left: 3px solid #64748b;
-    border-right: 3px solid #64748b;
-}
+            width: 72px;
+            height: 8px;
 
+            background: #f8fafc;
 
-/* Dirty liquid */
-
-.beaker-liquid {
-    position: absolute;
-
-    left: 3px;
-    bottom: 3px;
-
-    width: 58px;
-    height: 34px;
-
-    background: #b7791f;
-
-    border-radius: 3px 3px 11px 11px;
-
-    opacity: 0.8;
-}
+            border: 3px solid #64748b;
+            border-radius: 5px;
+        }
 
 
-/* Brown residue */
+        /* Beaker neck */
 
-.beaker-residue {
-    position: absolute;
+        .beaker-neck {
+            position: absolute;
 
-    background: #78350f;
+            top: 5px;
+            left: 15px;
 
-    border-radius: 50%;
-}
+            width: 36px;
+            height: 18px;
 
-.residue-1 {
-    width: 18px;
-    height: 8px;
-
-    left: 7px;
-    bottom: 38px;
-
-    transform: rotate(-15deg);
-}
+            border-left: 3px solid #64748b;
+            border-right: 3px solid #64748b;
+        }
 
 
-/* Dirty stains on glass */
+        /* Dirty liquid */
 
-.beaker-stain {
-    position: absolute;
+        .beaker-liquid {
+            position: absolute;
 
-    width: 7px;
-    height: 13px;
+            left: 3px;
+            bottom: 3px;
 
-    background: #92400e;
+            width: 58px;
+            height: 34px;
 
-    border-radius: 50%;
+            background: #b7791f;
 
-    opacity: 0.7;
-}
+            border-radius: 3px 3px 11px 11px;
+
+            opacity: 0.8;
+        }
+
+
+        /* Brown residue */
+
+        .beaker-residue {
+            position: absolute;
+
+            background: #78350f;
+
+            border-radius: 50%;
+        }
+
+        .residue-1 {
+            width: 18px;
+            height: 8px;
+
+            left: 7px;
+            bottom: 38px;
+
+            transform: rotate(-15deg);
+        }
+
+
+        /* Dirty stains on glass */
+
+        .beaker-stain {
+            position: absolute;
+
+            width: 7px;
+            height: 13px;
+
+            background: #92400e;
+
+            border-radius: 50%;
+
+            opacity: 0.7;
+        }
 
 
         /* Bag */
@@ -1006,12 +1006,12 @@
             </div>
 
             <h2 id="scenarioTitle">
-                Electrical Safety
+                Personal Protective Equipment(PPE)
             </h2>
 
             <p id="scenarioText">
-                You notice that an electrical cable has damaged insulation.
-                What should you do?
+                You are about to enter the laboratory or workshop. 
+                What should you do before starting work?
             </p>
 
             <div id="answers" class="answers"></div>
@@ -1115,32 +1115,32 @@
     const scenarios = [
 
         {
-            title: "Damaged Electrical Cable",
+            title: "Personal Protective Equipment(PPE)",
 
             text:
-                "You notice that an electrical cable has damaged insulation. What should you do?",
+                "You are about to enter the laboratory or workshop. What should you do before starting work?",
 
             answers: [
 
                 {
-                    text: "Continue using it carefully.",
+                    text: "Run or mess about",
                     correct: false,
                     feedback:
-                        "Damaged insulation can expose live conductors and create an electric shock or fire risk."
+                        "Don't Run or mess about while on your laboratory or workshop session."
                 },
 
                 {
-                    text: "Stop using it and report the damage.",
+                    text: "Wear accessories and loose clothing.",
+                    correct: false,
+                    feedback:
+                        "Never wear accessories and loose clothing, remove them before starting the laboratory or workshop session"
+                },
+
+                {
+                    text: "Check and ensure you are correctly wearing any necessary PPE",
                     correct: true,
                     feedback:
-                        "Correct. Damaged electrical equipment should be removed from use and reported."
-                },
-
-                {
-                    text: "Cover it with paper.",
-                    correct: false,
-                    feedback:
-                        "Paper is not a safe repair for damaged electrical insulation."
+                        "Correct. Always check that you are correctly wearing PPE"
                 }
 
             ]
@@ -1148,32 +1148,32 @@
         },
 
         {
-            title: "Laser Experiment",
+            title: "Clean Workspace",
 
             text:
-                "A laser is being used on an optics bench. A student suggests looking directly into the beam. What should you do?",
+                "You are working in a laboratory or workshop and notice that your workspace is becoming cluttered. What should you do?",
 
             answers: [
 
                 {
-                    text: "Look quickly before moving away.",
-                    correct: false,
-                    feedback:
-                        "Even brief direct exposure can damage the eyes."
-                },
-
-                {
-                    text: "Never look directly into the beam and follow the laboratory laser controls.",
+                    text: "Keep your workspace neat, move equipment away from the edge, put tools back, clean up spills, and dispose of rubbish correctly.",
                     correct: true,
                     feedback:
-                        "Correct. Lasers must be handled according to the appropriate safety controls."
+                        "Always clean and organise your workspace, follow appropriate clean up procedure."
                 },
 
                 {
-                    text: "Wear normal sunglasses.",
+                    text: "Leave the mess until the end of the session.",
                     correct: false,
                     feedback:
-                        "Normal sunglasses do not provide appropriate protection from laser radiation."
+                        "Never leave to do it until the end of the session to clean the workspace or mess."
+                },
+
+                {
+                    text: "Move everything to the side and carry on working",
+                    correct: false,
+                    feedback:
+                        "It is a risk to set aside mess as it can obstruct and cause potential harm during the laboratory or workshop session."
                 }
 
             ]
@@ -1181,32 +1181,32 @@
         },
 
         {
-            title: "Hot Equipment",
+            title: "Damaged Equipment",
 
             text:
-                "A piece of laboratory equipment has just been switched off but may still be hot. What should you do?",
+                "You are almost finished with your task when the equipment you are using has suddenly been damaged. What should you do?",
 
             answers: [
 
                 {
-                    text: "Touch it immediately.",
+                    text: "Attempt to fix it on your own.",
                     correct: false,
                     feedback:
-                        "Equipment may remain hot after being switched off."
+                        "It is dangerous and a risk to attempt to fix it on your own."
                 },
 
                 {
-                    text: "Allow it to cool and use appropriate protection.",
+                    text: "Stop using it and inform the workshop supervisor immediately.",
                     correct: true,
                     feedback:
-                        "Correct. Allow hot equipment to cool and use appropriate protective measures."
+                        "Correct. Stop using it and report the damaged equipment immediately."
                 },
 
                 {
-                    text: "Pour cold water onto it.",
+                    text: "Ignore it and continue using it carefully",
                     correct: false,
                     feedback:
-                        "Sudden cooling can damage equipment and may create additional hazards."
+                        "Never ignore and continue using it as it is dangerous to use."
                 }
 
             ]
@@ -1214,32 +1214,32 @@
         },
 
         {
-            title: "Broken Glass",
+            title: "Instructions and Safety Information",
 
             text:
-                "You find broken glass on the laboratory floor. What is the safest response?",
+                "The laboratory or workshop session is about to start. Your lecturer or supervisor provides important health and safety instructions, What should you do?",
 
             answers: [
 
                 {
-                    text: "Pick it up with your bare hands.",
+                    text: "Ignore the instructions because you have used the laboratory or workshop before.",
                     correct: false,
                     feedback:
-                        "Broken glass can cause cuts."
+                        "Don't ignore instructions, always read and listen to instructions."
                 },
 
                 {
-                    text: "Warn others and use the appropriate cleanup procedure.",
+                    text: "Start working immediately without listening",
+                    correct: false,
+                    feedback:
+                        "Never start work immediately, always listen to the instructions provided before you can start working"
+                },
+
+                {
+                    text: "Read and listen carefully to the instructions and safety information",
                     correct: true,
                     feedback:
-                        "Correct. Keep people away and follow the laboratory's broken-glass procedure."
-                },
-
-                {
-                    text: "Kick it underneath the bench.",
-                    correct: false,
-                    feedback:
-                        "This leaves the hazard in place and could cause injury."
+                        "Correct. Always read and listen to the instructions provided to you when you are in the workshop or laboratory."
                 }
 
             ]
