@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Physics Lab Safety</title>
+    <title>Lab or Workshop Health and Safety</title>
 
     <style>
         /* =========================
@@ -172,6 +172,23 @@
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+        }
+
+        .level-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        #levelPoints {
+            font-size: 15px;
+            font-weight: 700;
+            color: #300bff;
+        }
+
+        #levelLabel {
+            font-size: 15px;
         }
 
         .level-card h2 {
@@ -1068,7 +1085,10 @@
 
             <div class="card level-card">
 
-                <small id="levelLabel">Level 1</small>
+                <div class="level-heading">
+                    <small id="levelLabel">Level 1</small>
+                    <span id="levelPoints">400 Points</span>
+                </div>
 
                 <h2 id="levelTitle">Spot the Hazards</h2>
 
@@ -1613,6 +1633,8 @@
 
         document.getElementById("levelLabel").textContent = "Level 1";
 
+        document.getElementById("levelPoints").textContent = "400 Points";
+
         document.getElementById("levelTitle").textContent =
             "Spot the Hazards";
 
@@ -1688,6 +1710,8 @@
 
         document.getElementById("levelLabel").textContent =
             "Level 2";
+
+        document.getElementById("levelPoints").textContent = "600 Points";
 
         document.getElementById("levelTitle").textContent =
             "Safety Decisions";
@@ -1845,6 +1869,8 @@
 
         document.getElementById("levelLabel").textContent =
             "Level 3";
+        
+        document.getElementById("levelPoints").textContent = "500 Points";
 
         document.getElementById("levelTitle").textContent =
             "Critical Incident";
