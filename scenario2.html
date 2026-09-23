@@ -1046,7 +1046,7 @@
                 This scenario challenge will test your knowledge in health and safety practices.<br><br>
                 The challenge consists of 3 Levels: Identify hazards, make safe decisions and respond
                 correctly to an emergency. You have 3 lives and 60 seconds to complete it.
-                You gain points for correct answers and incorrect answers increases your risk level. 
+                You gain points for correct answers and incorrect answers increases your risk meter level. 
                 <br><br>
                 Click "Start Challenge" when you're ready
             </p>
@@ -1311,7 +1311,7 @@
             <div id="badges" class="badges"></div>
 
             <button class="primary-btn" onclick="location.reload()">
-                Play Again
+                Restart Challenge
             </button>
 
         </div>
@@ -1991,19 +1991,12 @@
 
             updateStats();
 
-            document.getElementById("incidentResultTitle").textContent = "Emergency handled Safely";
-
-            document.getElementById("incidentResultText").textContent = "You identified all four appropriate safety actions.";
-
-            document.getElementById("incidentResult").classList.add("show");
 
             showPopup(
                 "Final Challenge Complete",
-                "You selected safe actions for dealing with the critical incident.",
-                // showFinish("complete")
-                finishGame
+                "Emergency handled safely, You selected safe actions for dealing with the critical incident.",
+                showFinish("complete")
             );
-            // showFinish("complete");
 
         } else {
 
@@ -2179,7 +2172,7 @@
         if (lives === 3) {
 
             addBadge(
-                "Perfect Safety Lives Record"
+                "Perfect Lives Record"
             );
 
         }
