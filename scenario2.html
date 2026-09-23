@@ -1298,9 +1298,9 @@
 
         <div class="card finish-card">
 
-            <h2>Scenario Challenge Complete</h2>
+            <h2 id="finishTitle">Scenario Challenge Complete</h2>
 
-            <p>
+            <p id="finishMessage">
                 Congratulations! You have completed the Health and Safety Scenario Challenge.
             </p>
 
@@ -1589,14 +1589,12 @@
             document.getElementById("timer").textContent = time;
 
             if (time <= 0) {
+                time = 0
+                document.getElementById("timer").textContent = time;
 
                 clearInterval(timerInterval);
 
-                showPopup(
-                    "Time's Up",
-                    "The timer has reached zero. Your safety challenge is over.",
-                    finishGame
-                );
+                showFinish("time");
 
             }
 
@@ -1812,8 +1810,7 @@
                 () => {
 
                     if (lives <= 0) {
-
-                        finishGame();
+                        showFinish("lives");
 
                     } else {
 
@@ -2006,8 +2003,10 @@
             showPopup(
                 "Final Challenge Complete",
                 "You selected safe actions for dealing with the critical incident.",
+                // showFinish("complete")
                 finishGame
             );
+            // showFinish("complete");
 
         } else {
 
@@ -2026,12 +2025,11 @@
 
             showPopup(
                 "Unsafe Emergency Response",
-                "The emergency actions were not placed in the correct sequence.",
+                "The emergency actions are incorrect.",
                 () => {
 
                     if (lives <= 0) {
-
-                        finishGame();
+                        showFinish("lives");
 
                     } else {
 
@@ -2133,6 +2131,85 @@
 
     }
 
+    function showFinish(reason) {
+
+    // Hide all screens
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    // Show finish screen
+    document.getElementById("finishScreen").classList.add("active");
+
+    const title = document.getElementById("finishTitle");
+    const message = document.getElementById("finishMessage");
+
+    if (reason === "complete") {
+        clearInterval(timerInterval);
+
+
+        document.getElementById("finalScore").textContent = 
+        "You scored " + score + " Points";
+
+        const badges = document.getElementById("badges");
+        
+        badges.innerHTML = "";
+
+            if (score >= 500) {
+
+            addBadge(
+                "Hazard Hunter"
+            );
+
+        }
+
+        if (score >= 1000) {
+
+            addBadge(
+                "Risk Controller"
+            );
+
+        }
+
+        if (score >= 1400) {
+
+            addBadge(
+                "Emergency Expert"
+            );
+
+        }
+
+        if (lives === 3) {
+
+            addBadge(
+                "Perfect Safety Lives Record"
+            );
+
+        }
+
+    } else if (reason === "lives") {
+        clearInterval(timerInterval);
+
+        title.textContent = "Challenge Failed!";
+        message.textContent = "You are out of lives, Please Try Again";
+        title.style.color = "red"; 
+
+        document.getElementById("finalScore").textContent = 
+        "You scored " + score + " Points";
+
+    } else if (reason === "time") {
+        clearInterval(timerInterval);
+
+        title.textContent = "Challenge Failed";
+        message.textContent = "Time's up! Please Try Again";
+
+        title.style.color = "red"; 
+
+        document.getElementById("finalScore").textContent = 
+        "You scored " + score + " Points";
+    }
+}
+
 
     /* =====================================
        FINISH GAME
@@ -2179,7 +2256,7 @@
         if (lives === 3) {
 
             addBadge(
-                "Perfect Safety Record"
+                "Perfect Safety Lives Record"
             );
 
         }
