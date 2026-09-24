@@ -690,6 +690,9 @@
 
       questionText.innerHTML = question.question;
 
+      questionPoints.style.display = "inline-block";
+      questionPoints.textContent = `${question.points} points`;
+
       questionPoints.textContent = `${question.points} points`;
       
       options.innerHTML = "";
@@ -992,7 +995,6 @@
 
       questionText.textContent = `You scored ${score} out of ${totalPoints} points`;
 
-      // questionPoints.textContent = "";
 
       questionPoints.style.display = "none";
 
