@@ -528,22 +528,26 @@
         answers: [
           {
             text: "Wear necessary PPE (Personal Protective Equipment)",
-            correct: true
+            correct: true,
+            feedback: "PPE helps protect you from hazards in the laboratory or workshop"
           },
 
           {
             text: "Run in the workshop",
-            correct: false
+            correct: false,
+            feedback: "Running in the workshop can cause accidents and injuries."
           },
 
           {
             text: "Be alert and observant",
-            correct: true
+            correct: true,
+            feedback: "Staying alert and being observant helps you to identify hazards."
           },
 
           {
             text: "Ask if there is something you don't understand",
-            correct: true
+            correct: true,
+            feedback: "Don't be afraid to ask for help if you are unsure about something."
           }
         ]
       },
@@ -555,22 +559,26 @@
         answers: [
           {
             text: "Ignore the instructions provided to you",
-            correct: false
+            correct: false,
+            feedback: "Pay attention and listen to the instructions provided you"
           },
 
           {
             text: "Workspaces should not be kept clean and tidy",
-            correct: false
+            correct: false,
+            feedback: "Always clean and keep your workspace tidy"
           },
 
           {
-            text: "if something breaks you should not inform the workshop supervisor immediately",
-            correct: false
+            text: "if something breaks you should not inform the workshop supervisor",
+            correct: false,
+            feedback: "You must report and inform the supervisor immediately"
           },
 
           {
             text: "Always read and listen to the instructions provided to you when you are in the workshop or laboratory",
-            correct: true
+            correct: true,
+            feedback: "It is important to read and listen instructions provided to you for proper health and safety"
           }
         ]
       },
@@ -582,22 +590,26 @@
         answers: [
           {
             text: "If I am unsure about how to use a piece of equipment I should ask for help from the lab or workshop supervisor",
-            correct: true
+            correct: true,
+            feedback: "Always ask for help when you using unfamiliar equipment"
           },
 
           {
             text: "Before entering the lab or workshop I should make sure that loose clothing and accessories are secured or removed",
-            correct: true
+            correct: true,
+            feedback: "Never wear accessories or loose clothing when inside or ensure that they are fitted securely"
           },
 
           {
             text: "In the lab or workshop, I should always cover cuts and grazes with a waterproof plaster",
-            correct: true
+            correct: true,
+            feedback: "Exposed wounds can put your health and safety at risk due to interacting with various elements inside the laboratory or workshop"
           },
 
           {
-            text: "I should eat drink or apply cosmetics when in the lab or workshop",
-            correct: false
+            text: "I should eat/drink or apply cosmetics when in the lab or workshop",
+            correct: false,
+            feedback: "Food, drinks or applying cosmetics are restricted as it can cause a mess"
           }
         ]
       },
@@ -607,22 +619,26 @@
         answers: [
           {
             text: "When in the workshop or laboratory, workspaces should be kept clean",
-            correct: true
+            correct: true,
+            feedback: "Always clean your workspace when inside the laboratory or workshop"
           },
 
           {
             text: "Any spillages should be clean",
-            correct: true
+            correct: true,
+            feedback: "Clean any visual spillages immediately"
           },
 
           {
             text: "Equipment should not be damaged",
-            correct: true
+            correct: true,
+            feedback: "Stop using and report damaged equipment immediately to the laboratory or workshop supervisor"
           },
 
           {
             text: "Equipment should be disposed off after use",
-            correct: true
+            correct: true,
+            feedback: "Remove equipment after using it"
           }
         ]
       },
@@ -853,6 +869,28 @@ submitButton.addEventListener("click", function() {
 
   answerMessage.classList.add("show");
 
+  answerMessage.classList.remove(
+    "warning-message",
+    "correct-message",
+    "incorrect-message"
+);
+
+answerMessage.classList.add("show");
+
+let feedbackMessages = [];
+
+question.answers.forEach((answer, index) => {
+
+    const checkbox = document.querySelector(
+        `#options input[value="${index}"]`
+    );
+
+    if (checkbox.checked) {
+        feedbackMessages.push(answer.feedback);
+    }
+
+});
+
 
   /* Add point if completely correct */
 
@@ -860,12 +898,16 @@ submitButton.addEventListener("click", function() {
 
   if (questionCorrect) {
     score += question.points;
-    answerMessage.textContent = "Correct!, Well done";
     answerMessage.classList.add("correct-message");
+    answerMessage.innerHTML = 
+    "<strong>Correct!</strong><br>" +
+    feedbackMessages.join("<br>");
 
   } else {
-    answerMessage.textContent = "Incorrect, please review the highlighted for the correct answers ";
     answerMessage.classList.add("incorrect-message");
+    answerMessage.innerHTML = 
+    "<strong>Incorrect.</strong><br>" +
+    feedbackMessages.join("<br>");
   }
 
   scoreDisplay.textContent = `Points: ${score}`;
@@ -948,7 +990,9 @@ submitButton.addEventListener("click", function() {
 
       questionText.textContent = `You scored ${score} out of ${totalPoints} points`;
 
-      questionPoints.textContent = "";
+      // questionPoints.textContent = "";
+
+      questionPoints.style.display = "none";
 
       options.innerHTML = "";
 
