@@ -741,195 +741,195 @@
     /* CHECK ANSWER */
 
 
-submitButton.addEventListener("click", function() {
+    submitButton.addEventListener("click", function() {
 
-  const question = questions[currentQuestion];
+      const question = questions[currentQuestion];
 
-  if(submitButton.textContent === "Next Question") {
+      if(submitButton.textContent === "Next Question") {
 
-    answerMessage.classList.remove(
-      "show",
-      "correct-message",
-      "incorrect-message",
-      "warning-message"
-    );
+        answerMessage.classList.remove(
+          "show",
+          "correct-message",
+          "incorrect-message",
+          "warning-message"
+        );
 
-    answerMessage.textContent = "";
-    currentQuestion++;
+        answerMessage.textContent = "";
+        currentQuestion++;
 
-    if(currentQuestion < questions.length) {
-      submitButton.textContent = "Submit Answer";
-      loadQuestion();
-    } else {
-      showResults();
-    }
-    return;
-  }
-
-  
-  let selectedSomething = false;
-  let questionCorrect = true;
-
-
-  /* Check every answer */
-
-  question.answers.forEach((answer, index) => {
-
-    const checkbox = document.querySelector(
-      `#options input[value="${index}"]`
-    );
-
-    const label = checkbox.parentElement;
-
-    const selected = checkbox.checked;
-
-
-    /* Make sure at least one answer was selected */
-
-    if (selected) {
-      selectedSomething = true;
-    }
-
-
-    /* Correct answer */
-
-    if (answer.correct) {
-
-      label.classList.add("correct");
-
-      /*
-        If the correct answer wasn't selected,
-        the user doesn't get the point.
-      */
-
-      if (!selected) {
-        questionCorrect = false;
+        if(currentQuestion < questions.length) {
+          submitButton.textContent = "Submit Answer";
+          loadQuestion();
+        } else {
+          showResults();
+        }
+        return;
       }
 
-    }
-
-    /* Incorrect answer */
-
-    else {
-
-      if (selected) {
-
-        label.classList.add("incorrect");
-
-        questionCorrect = false;
-
-      }
-
-    }
+      
+      let selectedSomething = false;
+      let questionCorrect = true;
 
 
-    /* Prevent changing answers after submission */
+      /* Check every answer */
 
-    checkbox.disabled = true;
+      question.answers.forEach((answer, index) => {
 
-  });
+        const checkbox = document.querySelector(
+          `#options input[value="${index}"]`
+        );
+
+        const label = checkbox.parentElement;
+
+        const selected = checkbox.checked;
 
 
-  /* No answers selected */
+        /* Make sure at least one answer was selected */
 
-  if (!selectedSomething) {
+        if (selected) {
+          selectedSomething = true;
+        }
 
-    answerMessage.textContent = "Please select an answer before submitting.";
-    answerMessage.classList.add(
-      "show",
-      "warning-message"
-    );
 
-    answerMessage.classList.remove(
-      "correct-message",
-      "incorrect-message"
-    );
+        /* Correct answer */
 
-    /* Re-enable the checkboxes */
+        if (answer.correct) {
 
-    document
-      .querySelectorAll("#options input")
-      .forEach(input => input.disabled = false);
+          label.classList.add("correct");
 
-    /* Remove highlighting */
+          /*
+            If the correct answer wasn't selected,
+            the user doesn't get the point.
+          */
 
-    document
-      .querySelectorAll(".answer")
-      .forEach(answer => {
-        answer.classList.remove("correct", "incorrect");
+          if (!selected) {
+            questionCorrect = false;
+          }
+
+        }
+
+        /* Incorrect answer */
+
+        else {
+
+          if (selected) {
+
+            label.classList.add("incorrect");
+
+            questionCorrect = false;
+
+          }
+
+        }
+
+
+        /* Prevent changing answers after submission */
+
+        checkbox.disabled = true;
+
       });
 
-    return;
-  }
-  
 
-  answerMessage.classList.remove(
-    "warning-message",
-    "correct-message",
-    "incorrect-message",
-  );
+      /* No answers selected */
 
-  answerMessage.classList.add("show");
+      if (!selectedSomething) {
 
-  answerMessage.classList.remove(
-    "warning-message",
-    "correct-message",
-    "incorrect-message"
-);
+        answerMessage.textContent = "Please select an answer before submitting.";
+        answerMessage.classList.add(
+          "show",
+          "warning-message"
+        );
 
-answerMessage.classList.add("show");
+        answerMessage.classList.remove(
+          "correct-message",
+          "incorrect-message"
+        );
 
-let feedbackMessages = [];
+        /* Re-enable the checkboxes */
 
-question.answers.forEach((answer, index) => {
+        document
+          .querySelectorAll("#options input")
+          .forEach(input => input.disabled = false);
 
-    const checkbox = document.querySelector(
-        `#options input[value="${index}"]`
+        /* Remove highlighting */
+
+        document
+          .querySelectorAll(".answer")
+          .forEach(answer => {
+            answer.classList.remove("correct", "incorrect");
+          });
+
+        return;
+      }
+      
+
+      answerMessage.classList.remove(
+        "warning-message",
+        "correct-message",
+        "incorrect-message",
+      );
+
+      answerMessage.classList.add("show");
+
+      answerMessage.classList.remove(
+        "warning-message",
+        "correct-message",
+        "incorrect-message"
     );
 
-    if (checkbox.checked) {
-        feedbackMessages.push(answer.feedback);
-    }
+    answerMessage.classList.add("show");
 
-});
+    let feedbackMessages = [];
 
+    question.answers.forEach((answer, index) => {
 
-  /* Add point if completely correct */
+        const checkbox = document.querySelector(
+            `#options input[value="${index}"]`
+        );
 
-  const oldScore = score;
+        if (checkbox.checked) {
+            feedbackMessages.push(answer.feedback);
+        }
 
-  if (questionCorrect) {
-    score += question.points;
-    answerMessage.classList.add("correct-message");
-    answerMessage.innerHTML = 
-    "<strong>Correct!</strong><br>" +
-    feedbackMessages.join("<br>");
-
-  } else {
-    answerMessage.classList.add("incorrect-message");
-    answerMessage.innerHTML = 
-    "<strong>Incorrect.</strong><br>" +
-    feedbackMessages.join("<br>");
-  }
-
-  scoreDisplay.textContent = `Points: ${score}`;
-
-  if(score !== oldScore) {
-      // Animate the score change
-      scoreDisplay.classList.remove("score-update");
-    
-      // Force animation restart
-      void scoreDisplay.offsetWidth;
-    
-      scoreDisplay.classList.add("score-update");
-  }
-
-    /* Change button */
-
-    submitButton.textContent = "Next Question";
+    });
 
 
-});
+      /* Add point if completely correct */
+
+      const oldScore = score;
+
+      if (questionCorrect) {
+        score += question.points;
+        answerMessage.classList.add("correct-message");
+        answerMessage.innerHTML = 
+        "<strong>Correct!</strong><br>" +
+        feedbackMessages.join("<br>");
+
+      } else {
+        answerMessage.classList.add("incorrect-message");
+        answerMessage.innerHTML = 
+        "<strong>Incorrect.</strong><br>" +
+        feedbackMessages.join("<br>");
+      }
+
+      scoreDisplay.textContent = `Points: ${score}`;
+
+      if(score !== oldScore) {
+          // Animate the score change
+          scoreDisplay.classList.remove("score-update");
+        
+          // Force animation restart
+          void scoreDisplay.offsetWidth;
+        
+          scoreDisplay.classList.add("score-update");
+      }
+
+        /* Change button */
+
+        submitButton.textContent = "Next Question";
+
+
+    });
 
     function restartQuiz() {
         // reset quiz variables
@@ -971,7 +971,7 @@ question.answers.forEach((answer, index) => {
 
         // load the first question again
         loadQuestion();
-    }
+      }
 
 
 
