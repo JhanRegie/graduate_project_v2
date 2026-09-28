@@ -323,14 +323,6 @@
             transform: rotate(-3deg);
         }
 
-        .damaged-equipment::after {
-            content: "";
-            position: absolute;
-            width: 65px;
-            height: 3px;
-            background: #ef4444;
-            transform: rotate(25deg);
-        }
 
 
         /* Food / drink */
@@ -2213,60 +2205,6 @@
         "You scored " + score + " Points out of 1000 Points";
     }
 }
-
-
-    /* =====================================
-       FINISH GAME
-    ====================================== */
-
-    function finishGame() {
-
-        clearInterval(timerInterval);
-
-        showScreen("finishScreen");
-
-        document.getElementById("finalScore").textContent =
-            "You scored " + score + " Points";
-
-        const badges =
-            document.getElementById("badges");
-
-        badges.innerHTML = "";
-
-        if (score >= 500) {
-
-            addBadge(
-                "Hazard Hunter"
-            );
-
-        }
-
-        if (score >= 1000) {
-
-            addBadge(
-                "Risk Controller"
-            );
-
-        }
-
-        if (score >= 1400) {
-
-            addBadge(
-                "Emergency Expert"
-            );
-
-        }
-
-        if (lives === 3) {
-
-            addBadge(
-                "Perfect Safety Lives Record"
-            );
-
-        }
-
-    }
-
 
     function addBadge(text) {
 
