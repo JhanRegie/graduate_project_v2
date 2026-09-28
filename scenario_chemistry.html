@@ -1219,10 +1219,10 @@
                     Final Challenge
                 </div>
 
-                <h2>Critical Incident</h2>
+                <h2>Chemical Spill Incident</h2>
 
                 <p>
-                    An electrical fault has occurred in the laboratory.
+                    A chemical spill has occurred in the laboratory.
                     Select the safest actions you would take.
                 </p>
             </div>
@@ -1241,13 +1241,13 @@
             <div class="incident-text">
 
                 <strong>
-                    Smoke is coming from electrical equipment
+                    A chemical spill has happened inside the laboratory
                 </strong>
 
                 <span>
-                    You notice smoke coming from a piece of electrical
-                    equipment while people are working nearby.
-                    You need to respond safely.
+                    You notice there has been a chemical spill inside the laboratory
+                    while people are working nearby.
+                    You need to respond safely. 
                 </span>
 
             </div>
@@ -1512,45 +1512,44 @@
 
 
     /* =====================================
-       EMERGENCY ACTIONS
+       EMERGENCY ACTIONS - FINAL CHALLENGE
     ====================================== */
 
     const emergencyActions = [
 
         {
-            title:"Stop using the equipment",
-            description:
-                "Stop and move away from the faulty equipment.",
+            title:"Remove your outer clothing if affected by the substance",
+            description: "Try to avoid pulling clothing over your head if possible. Do not smoke, eat or drink, Do not pull off clothing stuck to skin.",
             safe: true
         },
 
         {
-            title: "Switch off the power if it is safe to do so",
-            description: "Isolate the power source only if you can do so safely.",
+            title: "Alert people nearby and warn others to stay away from the hazard area",
+            description: "Keep other people away from the hazard",
             safe: true
         },
 
         {
-            title:"Warn people nearby",
-            description: "Keep other people away from the hazard.",
+            title:"Remove yourself from the immediate area to avoid further exposure to the substance.",
+            description: "Fresh air is important, if the skin is itchy or painful, find a water source, Report to the emergency services",
             safe: true
         },
 
         {
-            title:"Report the incident",
-            description: "Inform the workshop supervisor immediately.",
+            title:"Remove the substance from your skin using a dry absorbent material to either soak it up or brush it off",
+            description: "Rinse continually with water if the skin is itchy or painful",
             safe: true
         },
 
         {
-            title: "Touch the equipment to check it",
-            description: "Physically checking faulty equipment could expose you to danger",
+            title: "Ignore the spill or hide it",
+            description: "Report the incident immediately to the laboratory supervisor",
             safe: false
         },
 
         {
-            title:"Continue working carefully",
-            description: "Continue using faulty equipment could increase the risk and can be dangerous",
+            title:"Attempt to touch it",
+            description: "Keep your skin, shoes, and hands away from the spilled substance",
             safe: false
         }
     ];
@@ -1791,7 +1790,7 @@
 
                         showPopup(
                             "Level 2 Complete",
-                            "You made safe decisions throughout the scenarios.",
+                            "Good job! You made safe decisions throughout the scenarios.",
                             setupLevel3
                         );
 
@@ -2009,7 +2008,7 @@
 
             showPopup(
                 "Final Challenge Complete",
-                "Emergency handled safely, You selected safe actions for dealing with the critical incident.",
+                "Well done! Emergency handled safely, You selected safe actions for dealing with the critical incident.",
                 showFinish("complete")
             );
 
