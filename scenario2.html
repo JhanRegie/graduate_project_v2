@@ -1311,9 +1311,7 @@
 
 <script>
 
-    /* =====================================
-       GAME STATE
-    ====================================== */
+    /* GAME STATE */
 
     let score = 0;
     let lives = 3;
@@ -1327,20 +1325,14 @@
     let timerInterval;
 
 
-    /* =====================================
-       SCENARIOS
-    ====================================== */
+    /* SCENARIOS */
 
     const scenarios = [
 
         {
             title: "Personal Protective Equipment(PPE)",
-
-            text:
-                "You are about to enter the laboratory or workshop. What should you do before starting work?",
-
+            text: "You are about to enter the laboratory or workshop. What should you do before starting work?",
             answers: [
-
                 {
                     text: "Run or mess about",
                     correct: false,
@@ -1361,19 +1353,14 @@
                     feedback:
                         "Correct. Always check that you are correctly wearing Personal Protective Equipment"
                 }
-
             ]
 
         },
 
         {
             title: "Clean Workspace",
-
-            text:
-                "You are working in a laboratory or workshop and notice that your workspace is becoming cluttered. What should you do?",
-
+            text: "You are working in a laboratory or workshop and notice that your workspace is becoming cluttered. What should you do?",
             answers: [
-
                 {
                     text: "Keep your workspace neat, move equipment away from the edge, put tools back, clean up spills, and dispose of rubbish correctly.",
                     correct: true,
@@ -1394,19 +1381,14 @@
                     feedback:
                         "It is a risk to set aside mess as it can obstruct and cause potential harm during the laboratory or workshop session."
                 }
-
             ]
 
         },
 
         {
             title: "Damaged Equipment",
-
-            text:
-                "You are almost finished with your task when the equipment you are using has suddenly been damaged. What should you do?",
-
+            text: "You are almost finished with your task when the equipment you are using has suddenly been damaged. What should you do?",
             answers: [
-
                 {
                     text: "Attempt to fix it on your own.",
                     correct: false,
@@ -1427,19 +1409,14 @@
                     feedback:
                         "Never ignore and continue using it as it is dangerous to use."
                 }
-
             ]
 
         },
 
         {
             title: "Instructions and Safety Information",
-
-            text:
-                "The laboratory or workshop session is about to start. Your lecturer or supervisor provides important health and safety instructions, What should you do?",
-
+            text: "The laboratory or workshop session is about to start. Your lecturer or supervisor provides important health and safety instructions, What should you do?",
             answers: [
-
                 {
                     text: "Ignore the instructions because you have used the laboratory or workshop before.",
                     correct: false,
@@ -1468,9 +1445,7 @@
     ];
 
 
-    /* =====================================
-       EMERGENCY ACTIONS
-    ====================================== */
+    /* EMERGENCY ACTIONS */
 
     const emergencyActions = [
 
@@ -1515,9 +1490,7 @@
     let selectedEmergencyActions = [];
 
 
-    /* =====================================
-       START GAME
-    ====================================== */
+    /* START GAME */
 
     function startGame() {
 
@@ -1540,9 +1513,7 @@
     }
 
 
-    /* =====================================
-       TIMER
-    ====================================== */
+    /* TIMER */
 
     function startTimer() {
 
@@ -1569,9 +1540,7 @@
     }
 
 
-    /* =====================================
-       LEVEL 1
-    ====================================== */
+    /* LEVEL 1 */
 
     function setupLevel1() {
 
@@ -1581,11 +1550,9 @@
 
         document.getElementById("levelPoints").textContent = "200 Points";
 
-        document.getElementById("levelTitle").textContent =
-            "Spot the Hazards";
+        document.getElementById("levelTitle").textContent = "Spot the Hazards";
 
-        document.getElementById("levelDescription").textContent =
-            "Find all the unsafe conditions in the laboratory.";
+        document.getElementById("levelDescription").textContent = "Find all the unsafe conditions in the laboratory.";
 
         document.getElementById("level1").style.display = "block";
         document.getElementById("level2").style.display = "none";
@@ -1596,9 +1563,7 @@
     }
 
 
-    /* =====================================
-       FIND HAZARD
-    ====================================== */
+    /* FIND HAZARD */
 
     function findHazard(button, message) {
 
@@ -1644,9 +1609,7 @@
     }
 
 
-    /* =====================================
-       LEVEL 2
-    ====================================== */
+    /* LEVEL 2 */
 
     function setupLevel2() {
 
@@ -1654,16 +1617,13 @@
 
         currentScenario = 0;
 
-        document.getElementById("levelLabel").textContent =
-            "Level 2";
+        document.getElementById("levelLabel").textContent = "Level 2";
 
         document.getElementById("levelPoints").textContent = "400 Points";
 
-        document.getElementById("levelTitle").textContent =
-            "Safety Decisions";
+        document.getElementById("levelTitle").textContent = "Safety Decisions";
 
-        document.getElementById("levelDescription").textContent =
-            "Choose the safest response to each situation.";
+        document.getElementById("levelDescription").textContent = "Choose the safest response to each situation.";
 
         document.getElementById("level1").style.display = "none";
         document.getElementById("level2").style.display = "block";
@@ -1681,14 +1641,11 @@
         document.getElementById("scenarioNumber").textContent =
             `Scenario ${currentScenario + 1} of ${scenarios.length}`;
 
-        document.getElementById("scenarioTitle").textContent =
-            scenario.title;
+        document.getElementById("scenarioTitle").textContent = scenario.title;
 
-        document.getElementById("scenarioText").textContent =
-            scenario.text;
+        document.getElementById("scenarioText").textContent = scenario.text;
 
-        const answersContainer =
-            document.getElementById("answers");
+        const answersContainer = document.getElementById("answers");
 
         answersContainer.innerHTML = "";
 
@@ -1717,8 +1674,7 @@
 
     function chooseAnswer(button, answer) {
 
-        const allButtons =
-            document.querySelectorAll(".answer");
+        const allButtons = document.querySelectorAll(".answer");
 
         allButtons.forEach(btn => {
             btn.disabled = true;
@@ -1803,9 +1759,7 @@
     }
 
 
-    /* =====================================
-       LEVEL 3
-    ====================================== */
+    /* LEVEL 3 */
 
     function setupLevel3() {
 
@@ -1813,16 +1767,13 @@
 
         selectedEmergencyActions = [];
 
-        document.getElementById("levelLabel").textContent =
-            "Level 3";
+        document.getElementById("levelLabel").textContent = "Level 3";
         
         document.getElementById("levelPoints").textContent = "400 Points";
 
-        document.getElementById("levelTitle").textContent =
-            "Critical Incident";
+        document.getElementById("levelTitle").textContent = "Critical Incident";
 
-        document.getElementById("levelDescription").textContent =
-            "Respond safely to the emergency.";
+        document.getElementById("levelDescription").textContent = "Respond safely to the emergency.";
 
         document.getElementById("level1").style.display = "none";
         document.getElementById("level2").style.display = "none";
@@ -1830,8 +1781,7 @@
 
         document.getElementById("progressBar").style.width = "0%";
 
-        const container =
-            document.getElementById("emergencyActions");
+        const container = document.getElementById("emergencyActions");
 
         container.innerHTML = "";
 
@@ -2007,23 +1957,17 @@
     }
 
 
-    /* =====================================
-       UPDATE STATS
-    ====================================== */
+    /* UPDATE STATS */
 
     function updateStats() {
 
-        document.getElementById("score").textContent =
-            score;
+        document.getElementById("score").textContent = score;
 
-        document.getElementById("lives").textContent =
-            lives;
+        document.getElementById("lives").textContent = lives;
 
-        document.getElementById("timer").textContent =
-            time;
+        document.getElementById("timer").textContent = time;
 
-        document.getElementById("riskFill").style.width =
-            risk + "%";
+        document.getElementById("riskFill").style.width = risk + "%";
 
         let riskText = "Low";
 
@@ -2033,40 +1977,31 @@
             riskText = "Medium";
         }
 
-        document.getElementById("riskText").textContent =
-            riskText;
+        document.getElementById("riskText").textContent = riskText;
 
     }
 
 
-    /* =====================================
-       PROGRESS
-    ====================================== */
+    /* PROGRESS */
 
     function updateProgress(current, total) {
 
-        const percentage =
-            Math.min(100, (current / total) * 100);
+        const percentage = Math.min(100, (current / total) * 100);
 
-        document.getElementById("progressBar").style.width =
-            percentage + "%";
+        document.getElementById("progressBar").style.width = percentage + "%";
 
     }
 
 
-    /* =====================================
-       POPUP
-    ====================================== */
+    /* POPUP */
 
     let popupCallback = null;
 
     function showPopup(title, message, callback = null) {
 
-        document.getElementById("popupTitle").textContent =
-            title;
+        document.getElementById("popupTitle").textContent = title;
 
-        document.getElementById("popupMessage").textContent =
-            message;
+        document.getElementById("popupMessage").textContent = message;
 
         popupCallback = callback;
 
@@ -2116,37 +2051,20 @@
         const badges = document.getElementById("badges");
         
         badges.innerHTML = "";
-
-            if (score >= 200) {
-
-            addBadge(
-                "Hazard Hunter"
-            );
-
+        if (score >= 200) {
+            addBadge("Hazard Hunter");
         }
 
         if (score >= 600) {
-
-            addBadge(
-                "Risk Controller"
-            );
-
+            addBadge("Risk Controller");
         }
 
         if (score >= 1000) {
-
-            addBadge(
-                "Emergency Expert"
-            );
-
+            addBadge("Emergency Expert");
         }
 
         if (lives === 3) {
-
-            addBadge(
-                "Perfect Lives Record"
-            );
-
+            addBadge("Perfect Lives Record");
         }
 
     } else if (reason === "lives") {
@@ -2173,9 +2091,7 @@
 }
 
 
-    /* =====================================
-       FINISH GAME
-    ====================================== */
+    /* FINISH GAME */
 
     function finishGame() {
 
@@ -2186,41 +2102,24 @@
         document.getElementById("finalScore").textContent =
             "You scored " + score + " Points";
 
-        const badges =
-            document.getElementById("badges");
+        const badges = document.getElementById("badges");
 
         badges.innerHTML = "";
 
         if (score >= 500) {
-
-            addBadge(
-                "Hazard Hunter"
-            );
-
+            addBadge("Hazard Hunter");
         }
 
         if (score >= 1000) {
-
-            addBadge(
-                "Risk Controller"
-            );
-
+            addBadge("Risk Controller");
         }
 
         if (score >= 1400) {
-
-            addBadge(
-                "Emergency Expert"
-            );
-
+            addBadge("Emergency Expert");
         }
 
         if (lives === 3) {
-
-            addBadge(
-                "Perfect Safety Lives Record"
-            );
-
+            addBadge("Perfect Safety Lives Record");
         }
 
     }
@@ -2228,8 +2127,7 @@
 
     function addBadge(text) {
 
-        const badge =
-            document.createElement("div");
+        const badge = document.createElement("div");
 
         badge.className = "badge";
 
@@ -2241,9 +2139,7 @@
     }
 
 
-    /* =====================================
-       SCREEN SWITCHING
-    ====================================== */
+    /* SCREEN SWITCHING */
 
     function showScreen(id) {
 
@@ -2258,11 +2154,7 @@
             .classList.add("active");
 
     }
-
-
-    /* =====================================
-       INITIAL STATE
-    ====================================== */
+    /* INITIAL STATE */
 
     updateStats();
 
