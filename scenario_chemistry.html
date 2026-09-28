@@ -1077,7 +1077,7 @@
 
                 <div class="level-heading">
                     <small id="levelLabel">Level 1</small>
-                    <span id="levelPoints">400 Points</span>
+                    <span id="levelPoints">200 Points</span>
                 </div>
 
                 <h2 id="levelTitle">Spot the Hazards</h2>
@@ -1621,7 +1621,7 @@
 
         document.getElementById("levelLabel").textContent = "Level 1";
 
-        document.getElementById("levelPoints").textContent = "400 Points";
+        document.getElementById("levelPoints").textContent = "200 Points";
 
         document.getElementById("levelTitle").textContent =
             "Spot the Hazards";
@@ -1652,7 +1652,7 @@
 
         foundHazards++;
 
-        score += 100;
+        score += 50;
 
         risk = Math.max(0, risk - 10);
 
@@ -1699,7 +1699,7 @@
         document.getElementById("levelLabel").textContent =
             "Level 2";
 
-        document.getElementById("levelPoints").textContent = "600 Points";
+        document.getElementById("levelPoints").textContent = "400 Points";
 
         document.getElementById("levelTitle").textContent =
             "Safety Decisions";
@@ -1770,7 +1770,7 @@
 
             button.classList.add("correct");
 
-            score += 150;
+            score += 100;
 
             risk = Math.max(0, risk - 10);
 
@@ -1858,7 +1858,7 @@
         document.getElementById("levelLabel").textContent =
             "Level 3";
         
-        document.getElementById("levelPoints").textContent = "500 Points";
+        document.getElementById("levelPoints").textContent = "400 Points";
 
         document.getElementById("levelTitle").textContent =
             "Critical Incident";
@@ -1999,7 +1999,7 @@
                 });
         if (correct) {
 
-            score += 500;
+            score += 400;
 
             risk = 0;
 
@@ -2153,13 +2153,13 @@
 
 
         document.getElementById("finalScore").textContent = 
-        "You scored " + score + " Points";
+        "You scored " + score + " Points out of 1000 Points" ;
 
         const badges = document.getElementById("badges");
         
         badges.innerHTML = "";
 
-            if (score >= 500) {
+            if (score >= 200) {
 
             addBadge(
                 "Hazard Hunter"
@@ -2167,7 +2167,7 @@
 
         }
 
-        if (score >= 1000) {
+        if (score >= 600) {
 
             addBadge(
                 "Risk Controller"
@@ -2175,7 +2175,7 @@
 
         }
 
-        if (score >= 1400) {
+        if (score >= 1000) {
 
             addBadge(
                 "Emergency Expert"
@@ -2199,7 +2199,7 @@
         title.style.color = "red"; 
 
         document.getElementById("finalScore").textContent = 
-        "You scored " + score + " Points";
+        "You scored " + score + " Points out of 1000 Points";
 
     } else if (reason === "time") {
         clearInterval(timerInterval);
@@ -2210,7 +2210,7 @@
         title.style.color = "red"; 
 
         document.getElementById("finalScore").textContent = 
-        "You scored " + score + " Points";
+        "You scored " + score + " Points out of 1000 Points";
     }
 }
 
