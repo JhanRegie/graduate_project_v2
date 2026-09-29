@@ -1051,7 +1051,7 @@
                 <h2 id="levelTitle">Spot the Hazards</h2>
 
                 <p id="levelDescription">
-                    Find all the unsafe conditions in the laboratory.
+                    Find all the unsafe hazards in the laboratory.
                 </p>
 
                 <div class="progress">
@@ -1348,7 +1348,7 @@
                 {
                     text: "Run or mess about",
                     correct: false,
-                    feedback: "Don't Run or mess about while on your laboratory or workshop session."
+                    feedback: "Don't run or mess about while on your laboratory or workshop session."
                 },
 
                 {
@@ -1373,7 +1373,7 @@
             answers: [
 
                 {
-                    text: "Keep your workspace neat, move equipment away from the edge, put tools back, clean up spills, and dispose of rubbish correctly.",
+                    text: "Keep your workspace clean, move equipment away from the edge, put tools back, clean up spills, and dispose of rubbish correctly.",
                     correct: true,
                     feedback: "Always clean and organise your workspace, follow appropriate cleaning procedure."
                 },
@@ -1381,13 +1381,13 @@
                 {
                     text: "Leave the mess until the end of the session.",
                     correct: false,
-                    feedback: "Never leave to do it until the end of the session to clean the workspace or mess."
+                    feedback: "Never leave to clean mess until the end of the session."
                 },
 
                 {
                     text: "Move everything to the side and carry on working",
                     correct: false,
-                    feedback: "It is a risk to set aside mess as it can obstruct and cause potential harm during the laboratory or workshop session."
+                    feedback: "It is a risk to set aside mess as it can obstruct and it is a hazard."
                 }
 
             ]
@@ -1402,7 +1402,7 @@
                 {
                     text: "Attempt to fix it on your own.",
                     correct: false,
-                    feedback: "It is dangerous and a risk to attempt to fix it on your own."
+                    feedback: "It is dangerous and a risk to attempt to fix damaged equipment on your own."
                 },
 
                 {
@@ -1414,7 +1414,7 @@
                 {
                     text: "Ignore it and continue using it carefully",
                     correct: false,
-                    feedback: "Never ignore and continue using it as it is dangerous to use."
+                    feedback: "Never ignore and continue using damaged or broken equipment as it is dangerous."
                 }
 
             ]
@@ -1456,38 +1456,38 @@
     const emergencyActions = [
 
         {
-            title:"Remove your outer clothing if affected by the substance",
-            description: "Try to avoid pulling clothing over your head if possible. Do not smoke, eat or drink, Do not pull off clothing stuck to skin.",
+            title:"Remove your outer clothing if affected by substance",
+            description: "Rinse with plenty of water if chemical causes irritation or burns, important to try to avoid pulling any clothes over your head if possible",
             safe: true
         },
 
         {
             title: "Alert people nearby and warn others to stay away from the hazard area",
-            description: "Keep other people away from the hazard",
+            description: "Keep other people away and notify the laboratory supervisor",
             safe: true
         },
 
         {
-            title:"Remove yourself from the immediate area to avoid further exposure to the substance.",
-            description: "Fresh air is important, if the skin is itchy or painful, find a water source, Report to the emergency services",
+            title:"Evacuate the area to avoid further exposure to the substance.",
+            description: "Leave the room or area immediately and alert others to do the same. Report to the emergency services",
             safe: true
         },
 
         {
-            title:"Remove the substance from your skin using a dry absorbent material to either soak it up or brush it off",
-            description: "Rinse continually with water if the skin is itchy or painful",
+            title:"Remove yourself from the immediate area",
+            description: "Move away as quickly as possible to avoid further exposure, Fresh air is important.",
             safe: true
         },
 
         {
-            title: "Ignore the spill or hide it",
+            title: "Ignore the spill",
             description: "Report the incident immediately to the laboratory supervisor",
             safe: false
         },
 
         {
-            title:"Attempt to touch it",
-            description: "Keep your skin, shoes, and hands away from the spilled substance",
+            title:"Touch the chemical, walk through it or attempt to clean it up",
+            description: "Do not touch the chemical or try to clean it up yourself",
             safe: false
         }
     ];
@@ -1558,7 +1558,7 @@
         document.getElementById("levelTitle").textContent = "Spot the Hazards";
 
         document.getElementById("levelDescription").textContent =
-            "Find all the unsafe conditions in the laboratory.";
+            "Find all the unsafe hazards in the laboratory.";
 
         document.getElementById("level1").style.display = "block";
         document.getElementById("level2").style.display = "none";
@@ -1946,7 +1946,7 @@
 
             showPopup(
                 "Unsafe Emergency Response",
-                "The emergency actions are incorrect.",
+                "Selected emergency actions are incorrect.",
                 () => {
 
                     if (lives <= 0) {
