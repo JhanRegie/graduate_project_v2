@@ -516,7 +516,7 @@
             height: 32px;
             border-radius: 50%;
             border: 2px solid white;
-            background: #ef4444;
+            background: #3f3f3f;
             color: white;
             font-weight: 700;
             box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
@@ -552,6 +552,13 @@
         .hazard-4 {
             position: absolute; 
             left: 81%; 
+            bottom: 115px;
+        }
+
+        /* Notebook icon */
+        .non-hazard-item {
+            position: absolute; 
+            left: 32%; 
             bottom: 115px;
         }
 
@@ -1119,27 +1126,32 @@
                 <button
                     class="hazard hazard-1"
                     onclick="findHazard(this, 'Damaged or broken equipment should not be used and should be reported')">
-                    !
+                    ?
                 </button>
 
                 <button
                     class="hazard hazard-2"
                     onclick="findHazard(this, 'Food and drinks should not be kept in the laboratory or workshop because they can become contaminated or can cause a mess')">
-                    !
+                    ?
                 </button>
 
                 <button
                     class="hazard hazard-3"
                     onclick="findHazard(this, 'Dirty or contaminated items should be cleaned or disposed of appropriately to maintain a clean and safe laboratory.')">
-                    !
+                    ?
                 </button>
 
                 <button
                     class="hazard hazard-4"
                     onclick="findHazard(this, 'Bags should be stored safely in the appropriate place either under your desk or hung up as instructed')">
-                    !
+                    ?
                 </button>
 
+                <button
+                    class="hazard non-hazard-item"
+                    onclick="findHazard(this, 'This is not a hazard. It is a notebook which is safe to have in the laboratory or workshop')">
+                    ?
+                </button>
 
             </div>
 
@@ -1555,11 +1567,25 @@
     /* FIND HAZARD */
 
     function findHazard(button, message) {
-
+        // Prevent clicking the same hazard multiple times
         if (button.classList.contains("found")) {
             return;
         }
 
+        if(button.classList.contains("non-hazard-item")) {
+            button.textContent = "X";
+            button.style.backgroundColor = "red";
+            showPopup(
+                "Not a Hazard",
+                message,
+                () => {}
+            );
+            return;
+        }
+
+        // Change the "?" icon to a checkmark when hazard identified"
+        button.textContent = "✓";
+        // Count actual hazards only
         button.classList.add("found");
 
         foundHazards++;
